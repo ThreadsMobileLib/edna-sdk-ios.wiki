@@ -664,21 +664,21 @@ attrs.canShowDebugScreen = YES;
 
 # Визуальное описание атрибутов
 
-![image alt text](Wiki/image_0.png)
+[[/images/image_0.png|image alt text]]
 
-![image alt text](Wiki/image_1.png)
+[[/images/image_1.png|image alt text]]
 
-![image alt text](Wiki/image_2.png)
+[[/images/image_2.png|image alt text]]
 
-![image alt text](Wiki/image_3.png)
+[[/images/image_3.png|image alt text]]
 
-![image alt text](Wiki/image_4.png)
+[[/images/image_4.png|image alt text]]
 
-![image alt text](Wiki/image_5.png)
+[[/images/image_5.png|image alt text]]
 
-![image alt text](Wiki/image_6.png)
+[[/images/image_6.png|image alt text]]
 
-![image alt text](Wiki/image_7.png)
+[[/images/image_7.png|image alt text]]
 
-![image alt text](Wiki/image_8.png)
+[[/images/image_8.png|image alt text]]
 
