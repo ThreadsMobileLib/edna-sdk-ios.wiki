@@ -74,7 +74,7 @@ Threads-iOS SDK
 
 Если хэндлеры по приему пуш-уведомлений у вас уже были настроены, просто измените его блок, ориентируясь на пример выше.
 
-4. В реализованных методах didReceiveRemoteNotification: и didReceiveRemoteNotification:fetchCompletionHandler: интерфейса UIApplicationDelegate добавьте следующий код:
+4. В реализованных методах didReceiveRemoteNotification: и didReceiveRemoteNotification:fetchCompletionHandler: интерфейса UIApplicationDelegate и, если используется UNUserNotificationCenter - в методе userNotificationCenter:willPresentNotification, добавьте следующий код:
 
    //если completionHandler отсутствует, достаточно передать nil в методе ниже
     THRMessageRecieveState state = [Threads didReceiveShortPush: userInfo handler: completionHandler];
