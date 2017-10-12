@@ -61,7 +61,7 @@ Threads-iOS SDK
 
 ### Для версии Threads-iOS 0.4.0 и выше
 
-   [[PushServerAPI default] setOnPushMessagesReceived: ^(NSArray<PushNotificationMessage *> *messages) {
+    [[PushServerAPI default] setOnPushMessagesReceived: ^(NSArray<PushNotificationMessage *> *messages) {
         for(PushNotificationMessage *message in messages) {
             THRMessageRecieveState state = [Threads didReceiveFullPush: message];
             if(state == THRMessageRecieveStateAccepted) {
@@ -74,15 +74,15 @@ Threads-iOS SDK
 
 Если хэндлеры по приему пуш-уведомлений у вас уже были настроены, просто измените его блок, ориентируясь на пример выше.
 
-4. В реализованных методах didReceiveRemoteNotification: и didReceiveRemoteNotification:fetchCompletionHandler: интерфейса UIApplicationDelegate и, если используется UNUserNotificationCenter - в методе userNotificationCenter:willPresentNotification интерфейса UNUserNotificationCenterDelegate, добавьте следующий код:
+4. В реализованных методах didReceiveRemoteNotification: и didReceiveRemoteNotification:fetchCompletionHandler: интерфейса UIApplicationDelegate и, если используется UNUserNotificationCenter - в методе userNotificationCenter:willPresentNotification интерфейса UNUserNotificationCenterDelegate, добавьте следующий код:  
 
-    //если completionHandler отсутствует, достаточно передать nil в методе ниже
-    THRMessageRecieveState state = [Threads didReceiveShortPush: userInfo handler: completionHandler];
-    if(state == THRMessageRecieveStateAccepted) {
-        NSLog(@"Short Push accepted by chat");
-    } else {
-        NSLog(@"Short Push not accepted by chat");
-    }
+        //если completionHandler отсутствует, достаточно передать nil в методе ниже
+        THRMessageRecieveState state = [Threads didReceiveShortPush: userInfo handler: completionHandler];
+        if(state == THRMessageRecieveStateAccepted) {
+            NSLog(@"Short Push accepted by chat");
+        } else {
+            NSLog(@"Short Push not accepted by chat");
+        }
 
 ### Для версии Threads-iOS 0.3.x
 
