@@ -76,7 +76,7 @@ Threads-iOS SDK
 
 4. В реализованных методах didReceiveRemoteNotification: и didReceiveRemoteNotification:fetchCompletionHandler: интерфейса UIApplicationDelegate и, если используется UNUserNotificationCenter - в методе userNotificationCenter:willPresentNotification интерфейса UNUserNotificationCenterDelegate, добавьте следующий код:
 
-   //если completionHandler отсутствует, достаточно передать nil в методе ниже
+    //если completionHandler отсутствует, достаточно передать nil в методе ниже
     THRMessageRecieveState state = [Threads didReceiveShortPush: userInfo handler: completionHandler];
     if(state == THRMessageRecieveStateAccepted) {
         NSLog(@"Short Push accepted by chat");
