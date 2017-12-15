@@ -121,6 +121,7 @@ Threads-iOS SDK
 		<key>PS_NEED_AUTOMATICALLY_GENERATE_DEVICE_UID</key>
 
 		<false/>
+		<key>PS_ALLOW_SEND_DISABLE_STATUS</key><false/>
 
 		<key>PS_PRIMARY_URL</key>
 
@@ -317,7 +318,11 @@ Threads-iOS SDK
     
     41. commonMessageAvatarSize - размер аватара несистемного сообщения в pt.
 
+    42. timeAndStatusBackgroundColor - цвет подложки статуса и времени на сообщениях с картинкой
+
 6. Системные сообщения
+
+    1. systemMessageAvatarSize - размер аватара в системном сообщении
 
     41. specialisConnectTitleFont - шрифт текста с именем подключившегося оператора
 
@@ -341,9 +346,13 @@ Threads-iOS SDK
 
 7. Входящие сообщения
 
-    51. incomingBubbleColor - цвет фона входящего сообщения
+    51. incomingBubbleStroked - (BOOL) должен ли фон входящего сообщения быть контурным
+    
+    52. incomingBubbleColor - цвет фона/контура входящего сообщения
 
     52. incomingBubbleTextColor - цвет текста входящего сообщения
+
+    52. incomingTimeColor - цвет времени отправки входящего сообщения
 
     53. showIncomingAvatar - показывать ли аватар специалиста во входящих сообщениях
 
@@ -361,13 +370,23 @@ Threads-iOS SDK
 
     60. incomingFileIconBgColor - фон индикатора загрузки файла во входящем сообщении
 
+    61. incomingMediaTimeColor - цвет времени отправки во входящем сообщении с ка
+
 8. Исходящие сообщения
 
-    61. failedBubbleColor - цвет фона неотправленного сообщения
+    61. failedBubbleStroked - (BOOL) должен ли фон неотправленного сообщения быть контурным
 
-    62. outgoingBubbleColor - цвет фона отправленного сообщения
+    61. failedBubbleColor - цвет фона/контура неотправленного сообщения
+
+    62. outgoingBubbleStroked - (BOOL) должен ли фон отправленного сообщения быть контурным
+
+    62. outgoingBubbleColor - цвет фона/контура отправленного сообщения
 
     63. outgoingBubbleTextColor - цвет текста отправленного сообщения
+
+    64. outgoingTimeColor - цвет времени отправки исходящего сообщения
+    
+    65. outgoingPendingStatusColor, outgoingDeliveredStatusColor, outgoingReadStatusColor - цвета иконок статусов отправки сообщения
 
     64. avatarPlaceholderImage - заглушка для несуществующих аватаров
 
@@ -380,6 +399,10 @@ Threads-iOS SDK
     68. outgoingQuoteTimeColor - цвет времени отправки цитированного исходящего сообщения
 
     69. outgoingQuoteFilesizeColor - цвет размера файла в цитированном исходящем сообщении
+
+    70. outgoingMediaTimeColor - цвет времени отправки исходящего сообщения с картинкой
+
+    71. outgoingMediaPendingStatusColor, outgoingMediaDeliveredStatusColor, outgoingMediaReadStatusColor - цвета иконок статусов отправки сообщений с картинкой
 
 9. Поиск сообщений
 
@@ -441,6 +464,26 @@ Threads-iOS SDK
 
     97. photoPickerSheetTextFont - шрифт в pickerSheet-е со списком фотографий
 
+11. Опросы
+    1. surveyTextColor - цвет основного текста опроса
+    1. surveyTextFont - шрифт основного текста опроса
+    1. surveyCompletionColor - цвет текста завершения опроса
+    1. surveyCompletionFont - шрифт текста завершения опроса
+    1. iconStarRatingEmty - иконка заполненного рейтинга (перавать как темплейт imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate)
+    1. iconStarRatingFull - иконка пустого рейтинга (перавать как темплейт imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate)
+    1. starRatingColorEnabled - цвет заполненной иконки рейтинга опроса
+    1. starRatingColorDisabled - цвет пустой иконки рейтинга опроса
+    1. starRatingColorCompleted - цвет иконки рейтинга завершенного опроса
+    1. iconLikeEmpty - иконка не выбранного положительного ответа бинарного опроса (перавать как темплейт imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate)
+    1. iconLikeFull - иконка выбранного положительного ответа бинарного опроса (перавать как темплейт imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate)
+    1. iconDislikeEmpty - иконка не выбранного отлицательного ответа бинарного опроса (перавать как темплейт imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate)
+    1. iconDislikeFull - иконка выбранного отрицательного ответа бинарного опроса (перавать как темплейт imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate)
+    1. likeRatingColorEnabled - цвет выбранной иконки ответа на бинарный опрос
+    1. likeRatingColorDisabled - цвет не выбранной иконки ответа на бинарный опрос
+    1. likeRatingColorCompleted - цвет иконки выбранного ответа завершенного бинарного опроса
+    1. likeLabelOnStarColor - цвет текста на иконке завершенного опроса
+    1. likeLabelUnderStarColor - цвет текста под иконкой завершенного опроса
+
 11. Опрос досрочного завершения обращения
 
     98. closeThreadSurveyText - текст запроса
@@ -449,77 +492,20 @@ Threads-iOS SDK
 
     100. closeThreadSurveyAnswerContinue - текст ответа, продолжающего обращение
 
-12. Дополнительные возможности
+1. Дополнительные параметры
 
-    101. canShowSpecialistInfo - можно ли открыть экран с информацией об операторе
+    1. canShowSpecialistInfo - можно ли открыть экран с информацией об операторе
 
-    102. navigationBarVisible - видимость шапки (навигейшн бара)
+    1. navigationBarVisible - видимость шапки (навигейшн бара)
 
-    103. canShowDebugScreen - разрешен ли просмотр debug-экрана
+    1. canShowDebugScreen - разрешен ли просмотр debug-экрана
 
-    104. customHTTPHeadersForDataStore - набор пользовательских HTTP-заголовков для датастора
+    1. customHTTPHeadersForDataStore - набор пользовательских HTTP-заголовков для датастора
 
-    105. historyLoadingCount - количество сообщений, загружаемых при запросе истории
+    1. historyLoadingCount - количество сообщений, загружаемых при запросе истории
 
-## Аналитика
+    1. refreshColor - цвет индикатора подгрузки сообщений
 
-Библиотека умеет отправлять сведения для осуществления анализа действий пользователя. На данный момент фреймворк использует сервис Google Analytics. Отправляемые действия представлена в таблице ниже:
-
-<table>
-  <tr>
-    <td>Описание</td>
-  </tr>
-  <tr>
-    <td>Количество вызовов чат-приложения</td>
-  </tr>
-  <tr>
-    <td>Количество отправленных сообщений</td>
-  </tr>
-  <tr>
-    <td>Количество вызовов элементов в приложении</td>
-  </tr>
-  <tr>
-    <td>Открытие вложений</td>
-  </tr>
-  <tr>
-    <td>Вызов поиска в разрезах:</td>
-  </tr>
-  <tr>
-    <td>По тексту</td>
-  </tr>
-  <tr>
-    <td>По изображениям</td>
-  </tr>
-  <tr>
-    <td>По файлам</td>
-  </tr>
-  <tr>
-    <td>Вызовы карточки оператора</td>
-  </tr>
-  <tr>
-    <td>Вызовы камеры</td>
-  </tr>
-  <tr>
-    <td>Вызовы библиотеки фото</td>
-  </tr>
-  <tr>
-    <td>Вызовы iCloud для iOS</td>
-  </tr>
-  <tr>
-    <td>Количество и размер загружаемых файлов</td>
-  </tr>
-  <tr>
-    <td>Количество входов/выходов в чат в рамках одного треда</td>
-  </tr>
-  <tr>
-    <td>Количество отправленных пушей</td>
-  </tr>
-</table>
-
-
-Аналитику можно включать\отключать, используя метод
-
-[Threads setEnableAnalytics: (BOOL) state];
 
 # Дополнительные возможности
 
@@ -614,6 +600,15 @@ attrs.canShowDebugScreen = YES;
 Обратите внимание, что недостаточно разрешить просмотр debug-экрана - необходимо включить видимость шапки, т.к. кнопка, ведущая на debug-экрана находится на навигейшн-баре.
 
 # История изменений
+
+## Версия 2.30.0
+1. Реализована работа при выклюяенных пушах ВАЖНО: необходимо изменение в интеграции: <key>PS_ALLOW_SEND_DISABLE_STATUS</key><false/> 
+2. Реализованы опросы
+3. Добавлена кастомизация опросов: см. раздел атрибутов “Опросы”.
+4. Расширена кастомизация статуса и времени сообщения: timeAndStatusBackgroundColor, incomingTimeColor, incomingMediaTimeColor, outgoingTimeColor, outgoingPendingStatusColor, outgoingDeliveredStatusColor, outgoingReadStatusColor, outgoingMediaTimeColor, outgoingMediaPendingStatusColor, outgoingMediaDeliveredStatusColor, outgoingMediaReadStatusColor 
+5. Расширена кастомизация фона сообщений - теперь можно указать будет ли фон сплошным, или контурным: incomingBubbleStroked, outgoingBubbleStroked, failedBubbleStroked
+6. Убран статус сообщения из поиска
+7. Поправлена EN локализация
 
 ## Версия 2.29.0
 1. **ВАЖНО:** Убран автоматический логаут при входе под другим clientId. Теперь при логауте клиента нужно вызывать метод [Threads logout].
