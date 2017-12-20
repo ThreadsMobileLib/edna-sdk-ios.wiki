@@ -318,8 +318,6 @@ Threads-iOS SDK
     
     41. commonMessageAvatarSize - размер аватара несистемного сообщения в pt.
 
-    42. timeAndStatusBackgroundColor - цвет подложки статуса и времени на сообщениях с картинкой
-
 6. Системные сообщения
 
     1. systemMessageAvatarSize - размер аватара в системном сообщении
@@ -385,8 +383,6 @@ Threads-iOS SDK
     63. outgoingBubbleTextColor - цвет текста отправленного сообщения
 
     64. outgoingTimeColor - цвет времени отправки исходящего сообщения
-    
-    65. outgoingPendingStatusColor, outgoingDeliveredStatusColor, outgoingReadStatusColor - цвета иконок статусов отправки сообщения
 
     64. avatarPlaceholderImage - заглушка для несуществующих аватаров
 
@@ -401,8 +397,6 @@ Threads-iOS SDK
     69. outgoingQuoteFilesizeColor - цвет размера файла в цитированном исходящем сообщении
 
     70. outgoingMediaTimeColor - цвет времени отправки исходящего сообщения с картинкой
-
-    71. outgoingMediaPendingStatusColor, outgoingMediaDeliveredStatusColor, outgoingMediaReadStatusColor - цвета иконок статусов отправки сообщений с картинкой
 
 9. Поиск сообщений
 
@@ -435,8 +429,6 @@ Threads-iOS SDK
     83. searchMessageDateTextColor - цвет даты отправки найденного сообщения
 
     84. searchMessageFileTextColor - цвет имени файла в найденном сообщении
-
-    85. searchMessageStatusTintColor - цвет индикатора статуса найденного сообщения (отправлено, доставлено)
 
     86. searchMessageMatchTextColor - цвет "совпадения" поискового запроса в тексте найденного сообщения (если поисковый запрос “Прив”, в сообщении с текстом “Привет” подстрока”Прив” выделится этим цветом)
 
@@ -605,7 +597,6 @@ attrs.canShowDebugScreen = YES;
 1. Реализована работа при выклюяенных пушах ВАЖНО: необходимо изменение в интеграции: <key>PS_ALLOW_SEND_DISABLE_STATUS</key><false/> 
 2. Реализованы опросы
 3. Добавлена кастомизация опросов: см. раздел атрибутов “Опросы”.
-4. Расширена кастомизация статуса и времени сообщения: timeAndStatusBackgroundColor, incomingTimeColor, incomingMediaTimeColor, outgoingTimeColor, outgoingPendingStatusColor, outgoingDeliveredStatusColor, outgoingReadStatusColor, outgoingMediaTimeColor, outgoingMediaPendingStatusColor, outgoingMediaDeliveredStatusColor, outgoingMediaReadStatusColor 
 5. Расширена кастомизация фона сообщений - теперь можно указать будет ли фон сплошным, или контурным: incomingBubbleStroked, outgoingBubbleStroked, failedBubbleStroked
 6. Убран статус сообщения из поиска
 7. Поправлена EN локализация
