@@ -13,15 +13,21 @@
            }
        }];
 
-2. В реализованных методах `didReceiveRemoteNotification:` и `didReceiveRemoteNotification:fetchCompletionHandler:` интерфейса `UIApplicationDelegate` и, если используется `UNUserNotificationCenter` - в методе `userNotificationCenter:willPresentNotification` интерфейса `UNUserNotificationCenterDelegate`, добавьте следующий код:  
+2. В следующие методы:
+   * `didReceiveRemoteNotification:` интерфейса `UIApplicationDelegate`
+   * `didReceiveRemoteNotification:fetchCompletionHandler:` интерфейса `UIApplicationDelegate`
+   * `userNotificationCenter:willPresentNotification:` интерфейса `UNUserNotificationCenterDelegate` если используется `UNUserNotificationCenter`  
+   
+   Добавьте код:  
 
-        //если completionHandler отсутствует, достаточно передать nil в методе ниже
-        THRMessageRecieveState state = [Threads didReceiveShortPush: userInfo handler: completionHandler];
-        if(state == THRMessageRecieveStateAccepted) {
-            NSLog(@"Short Push accepted by chat");
-        } else {
-            NSLog(@"Short Push not accepted by chat");
-        } 
+         //если completionHandler отсутствует, достаточно передать nil в методе ниже
+         THRMessageRecieveState state = [Threads didReceiveShortPush: userInfo handler: completionHandler];
+         if(state == THRMessageRecieveStateAccepted) {
+             NSLog(@"Short Push accepted by chat");
+         } else {
+             NSLog(@"Short Push not accepted by chat");
+         }
+
    В переменной `state` после вызова метода `[[Threads threads] didRecievePushMessage: message]` может быть записано одно из трех значений:
    * `THRMessageRecieveStateAccepted` - пуш-уведомление принято чатом
    * `THRMessageRecieveStateAlreadyExist` - пуш-уведомление (дубликат) принято чатом
