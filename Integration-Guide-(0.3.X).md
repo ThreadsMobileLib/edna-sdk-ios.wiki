@@ -22,7 +22,7 @@
         } else {
             NSLog(@"Short Push not accepted by chat");
         } 
-   В переменной state после вызова метода `[[Threads threads] didRecievePushMessage: message]` может быть записано одно из трех значений:
+   В переменной `state` после вызова метода `[[Threads threads] didRecievePushMessage: message]` может быть записано одно из трех значений:
    * `THRMessageRecieveStateAccepted` - пуш-уведомление принято чатом
    * `THRMessageRecieveStateAlreadyExist` - пуш-уведомление (дубликат) принято чатом
    * `THRMessageRecieveStateNotAccepted` - пуш-уведомление не принято чатом, в этом случае необходимо добавить обработку пуша в приложение
