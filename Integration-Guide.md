@@ -20,21 +20,6 @@ Threads-iOS SDK
 
 3. В методе didFinishLaunchingWithOptions: добавьте следующий код:
 
-### Для версии Threads-iOS 0.3.x
-
-    [[PushServerAPI default] setOnPushMessagesReceived: ^(NSArray<PushNotificationMessage *> *messages) {
-        for (PushNotificationMessage *message in messages) {
-            THRMessageRecieveState state = [[Threads threads] didRecievePushMessage: message];
-            if (state != THRMessageRecieveStateNotAccepted) {
-                NSLog(@"Push notification was accepted by chat framework");
-            } else {
-                NSLog(@"Push notification wasn’t accepted by chat framework");
-            }
-        }
-    }];
-
-### Для версии Threads-iOS 0.4.0 и выше
-
     [[PushServerAPI default] setOnPushMessagesReceived: ^(NSArray<PushNotificationMessage *> *messages) {
         for(PushNotificationMessage *message in messages) {
             THRMessageRecieveState state = [Threads didReceiveFullPush: message];
@@ -46,8 +31,6 @@ Threads-iOS SDK
         }
     }];
 
-Если хэндлеры по приему пуш-уведомлений у вас уже были настроены, просто измените его блок, ориентируясь на пример выше.
-
 4. В реализованных методах didReceiveRemoteNotification: и didReceiveRemoteNotification:fetchCompletionHandler: интерфейса UIApplicationDelegate и, если используется UNUserNotificationCenter - в методе userNotificationCenter:willPresentNotification интерфейса UNUserNotificationCenterDelegate, добавьте следующий код:  
 
         //если completionHandler отсутствует, достаточно передать nil в методе ниже
@@ -57,18 +40,6 @@ Threads-iOS SDK
         } else {
             NSLog(@"Short Push not accepted by chat");
         }
-
-### Для версии Threads-iOS 0.3.x
-
-В переменной state после вызова метода [[Threads threads] didRecievePushMessage: message] может быть записано одно из трех значений:
-
-* THRMessageRecieveStateAccepted - пуш-уведомление принято чатом
-
-* THRMessageRecieveStateAlreadyExist - пуш-уведомление (дубликат) принято чатом
-
-* THRMessageRecieveStateNotAccepted - пуш-уведомление не принято чатом, в этом случае необходимо добавить обработку пуша в приложение
-
-### Для версии Threads-iOS 0.4.0 и выше
 
 В переменной state после вызова метода [[Threads threads] didRecievePushMessage: message] может быть записано одно из двух значений:
 
