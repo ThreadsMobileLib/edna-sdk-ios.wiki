@@ -347,24 +347,3 @@ attrs.canShowDebugScreen = YES;
 8. При отправке вложений текст, введенный в тулбаре, теперь не стирается
 
 9. В запросах к датастору отправляется User-Agent со следующим форматом: "User-Agent" = "iOS, osVersion=10.3.2, appVersion=0.9.8, libVersion=0.3.2, device=iPhone6,2"
-
-# Визуальное описание атрибутов
-
-[[/images/image_0.png|image alt text]]
-
-[[/images/image_1.png|image alt text]]
-
-[[/images/image_2.png|image alt text]]
-
-[[/images/image_3.png|image alt text]]
-
-[[/images/image_4.png|image alt text]]
-
-[[/images/image_5.png|image alt text]]
-
-[[/images/image_6.png|image alt text]]
-
-[[/images/image_7.png|image alt text]]
-
-[[/images/image_8.png|image alt text]]
-
