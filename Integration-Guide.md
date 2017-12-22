@@ -112,11 +112,11 @@ Threads-iOS SDK
 
 		<key>PS_FILE_UPLOAD_URL</key>
 
-		<string>https://datastore.threads.im/files</string>
+		<string>YOUR_DATASTORE_URL</string>
 
 		<key>PS_HISTORY_URL</key>
 
-		<string>https://datastore.threads.im/history</string>
+		<string>YOUR_HISTORY_URL</string>
 
 		<key>PS_NEED_AUTOMATICALLY_GENERATE_DEVICE_UID</key>
 
@@ -125,19 +125,19 @@ Threads-iOS SDK
 
 		<key>PS_PRIMARY_URL</key>
 
-		<string>testserver</string>
+		<string>YOUR_MAIN_SERVER_KEY</string>
 
 		<key>PS_PROVIDER_UID</key>
 
-		<string>PH5AckgzOkYoSz82QVN1M2ovcChjSUFSVCtqL1MmRjkucXFkWCQzfj4K</string>
+		<string>YOUR_PROVIDER_UID</string>
 
 		<key>PS_URLS</key>
 
 		<dict>
 
-			<key>testserver</key>
+			<key>YOUR_MAIN_SERVER_KEY</key>
 
-			<string>https://pushserver.mfms.ru/brooma</string>
+			<string>YOUR_MAIN_SERVER_URL</string>
 
 		</dict>
 
@@ -145,7 +145,7 @@ Threads-iOS SDK
 
 		<strin
 
-Сконфигурировать необходимо свойства PS_FILE_UPLOAD_URL, PS_PROVIDER_UID и general_server. Значения этих переменных уточняйте у менеджера, ответственного за подключение.
+Сконфигурировать необходимо свойства PS_PROVIDER_UID, general_server, PS_FILE_UPLOAD_URL, PS_HISTORY_URL. Значения этих переменных уточняйте у менеджера, ответственного за подключение.
 
 ## Конфигурация библиотеки
 
