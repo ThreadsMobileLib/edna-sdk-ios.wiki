@@ -14,24 +14,21 @@ Threads-iOS SDK
 
 Для того, чтобы обработка push-уведомлений чатом не конфликтовала с какой либо обработкой push-ей основным приложением, код для обработки сообщений был вынесен во внешний доступ. Чтобы настроить прием сообщений чатом необходимо:
 
-1. Перейти в AppDelegate вашего приложения
+1. В AppDelegate импортируйте заголовочные файлы `<PushServerAPI/PushServerAPI.h>` и `<Threads/Threads.h>`
+1. В методе `didFinishLaunchingWithOptions:` добавьте следующий код:
 
-2. 2) Импортируйте заголовочные файлы <PushServerAPI/PushServerAPI.h> и <Threads/Threads.h>
+       [[PushServerAPI default] setOnPushMessagesReceived: ^(NSArray<PushNotificationMessage *> *messages) {
+           for(PushNotificationMessage *message in messages) {
+               THRMessageRecieveState state = [Threads didReceiveFullPush: message];
+               if(state == THRMessageRecieveStateAccepted) {
+                   NSLog(@"Full Push accepted by chat");
+               } else {
+                   NSLog(@"Full Push not accepted by chat");
+               }
+           }
+       }];
 
-3. В методе didFinishLaunchingWithOptions: добавьте следующий код:
-
-    [[PushServerAPI default] setOnPushMessagesReceived: ^(NSArray<PushNotificationMessage *> *messages) {
-        for(PushNotificationMessage *message in messages) {
-            THRMessageRecieveState state = [Threads didReceiveFullPush: message];
-            if(state == THRMessageRecieveStateAccepted) {
-                NSLog(@"Full Push accepted by chat");
-            } else {
-                NSLog(@"Full Push not accepted by chat");
-            }
-        }
-    }];
-
-4. В реализованных методах didReceiveRemoteNotification: и didReceiveRemoteNotification:fetchCompletionHandler: интерфейса UIApplicationDelegate и, если используется UNUserNotificationCenter - в методе userNotificationCenter:willPresentNotification интерфейса UNUserNotificationCenterDelegate, добавьте следующий код:  
+4. В реализованных методах `didReceiveRemoteNotification:` и `didReceiveRemoteNotification:fetchCompletionHandler:` интерфейса `UIApplicationDelegate` и, если используется `UNUserNotificationCenter` - в методе `userNotificationCenter:willPresentNotification` интерфейса `UNUserNotificationCenterDelegate`, добавьте следующий код:  
 
         //если completionHandler отсутствует, достаточно передать nil в методе ниже
         THRMessageRecieveState state = [Threads didReceiveShortPush: userInfo handler: completionHandler];
@@ -41,56 +38,38 @@ Threads-iOS SDK
             NSLog(@"Short Push not accepted by chat");
         }
 
-В переменной state после вызова метода [[Threads threads] didRecievePushMessage: message] может быть записано одно из двух значений:
-
-* THRMessageRecieveStateAccepted - пуш-уведомление принято чатом
-
-* THRMessageRecieveStateNotAccepted - пуш-уведомление не принято чатом, в этом случае необходимо добавить обработку пуша в приложение
+   В переменной `state` после вызова метода `[[Threads threads] didRecievePushMessage: message]` может быть записано одно из двух значений:
+   * `THRMessageRecieveStateAccepted` - пуш-уведомление принято чатом
+   * `THRMessageRecieveStateNotAccepted` - пуш-уведомление не принято чатом, в этом случае необходимо добавить обработку пуша в приложение
 
 ## Конфигурация push-сервиса
 
-Для того, чтобы библиотека корректно могла устанавливать соединение с сервисом push-уведомлений, вам необходимо добавить несколько параметров в файл Info.plist вашего проекта.
-
-<key>PS_API_CONFIG</key>
-
+Для того, чтобы библиотека корректно могла устанавливать соединение с сервисом push-уведомлений, вам необходимо добавить несколько параметров в файл `Info.plist` вашего проекта.
+   
+	<key>PS_API_CONFIG</key>
 	<dict>
-
-		<key>PS_FILE_UPLOAD_URL</key>
-
-		<string>YOUR_DATASTORE_URL</string>
-
-		<key>PS_HISTORY_URL</key>
-
-		<string>YOUR_HISTORY_URL</string>
-
-		<key>PS_NEED_AUTOMATICALLY_GENERATE_DEVICE_UID</key>
-
+		<key>PS_ALLOW_SEND_DISABLE_STATUS</key>
 		<false/>
-		<key>PS_ALLOW_SEND_DISABLE_STATUS</key><false/>
-
+		<key>PS_FILE_UPLOAD_URL</key>
+		<string>YOUR_DATASTORE_URL</string>
+		<key>PS_HISTORY_URL</key>
+		<string>YOUR_HISTORY_URL</string>
+		<key>PS_NEED_AUTOMATICALLY_GENERATE_DEVICE_UID</key>
+		<true/>
 		<key>PS_PRIMARY_URL</key>
-
 		<string>YOUR_MAIN_SERVER_KEY</string>
-
 		<key>PS_PROVIDER_UID</key>
-
 		<string>YOUR_PROVIDER_UID</string>
-
 		<key>PS_URLS</key>
-
 		<dict>
-
 			<key>YOUR_MAIN_SERVER_KEY</key>
-
 			<string>YOUR_MAIN_SERVER_URL</string>
-
 		</dict>
-
 		<key>PUSH_MESSAGE_TYPE</key>
+		<string>threads</string>
+	</dict>
 
-		<strin
-
-Сконфигурировать необходимо свойства PS_PROVIDER_UID, general_server, PS_FILE_UPLOAD_URL, PS_HISTORY_URL. Значения этих переменных уточняйте у менеджера, ответственного за подключение.
+Сконфигурировать необходимо свойства PS_PROVIDER_UID, PS_PRIMARY_URL, PS_FILE_UPLOAD_URL, PS_HISTORY_URL. Значения этих переменных уточняйте у менеджера, ответственного за подключение.
 
 ## Конфигурация библиотеки
 
