@@ -535,11 +535,11 @@ Threads-iOS SDK
 
 		<key>PS_FILE_UPLOAD_URL</key>
 
-		<string>https://datastore.threads.im/files</string>
+		<string>YOUR_FILE_UPLOAD_URL</string>
 
 		<key>PS_HISTORY_URL</key>
 
-		<string>https://datastore.threads.im/</string>
+		<string>YOUR_HISTORY_URL</string>
 
 		<key>PS_NEED_AUTOMATICALLY_GENERATE_DEVICE_UID</key>
 
@@ -555,11 +555,11 @@ Threads-iOS SDK
 
 Внимание: Если поле PS_HISTORY_URL будет отсутствовать, история будет загружаться методом по умолчанию. 
 
-Пример правильной ссылки: [https://datastore.threads.im/](https://datastore.threads.im/)
+Пример правильной ссылки: https://mydatastore.com/
 
-Пример неправильной ссылки 1: [https://datastore.threads.im](https://datastore.threads.im) (нет символа "/" в конце)
+Пример неправильной ссылки 1: https://mydatastore.com - нет символа "/" в конце
 
-Пример неправильной ссылки 2: [https://datastore.threads.im/history](https://datastore.threads.im/history) (есть суффикс "history" в конце)
+Пример неправильной ссылки 2: https://mydatastore.com/history - есть суффикс "history" в конце
 
 ### Настройка количества загружаемых сообщений
 
