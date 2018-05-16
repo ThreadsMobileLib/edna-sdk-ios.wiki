@@ -8,7 +8,7 @@
 * `(void) setDebugLoggingEnabled: (BOOL) enabled` - Включение\выключение дебаг логирования, по-умолчанию - выключено
 * `(void) setHelloTitle: (NSString *) title` -  Установливает заголовок приветствия (показывается при пустом списке сообщений)
 * `(void) setHelloDescription: (NSString *) description` - Установливает текст приветствия (показывается при пустом списке сообщений)
-* `(void) registerClientWithCompletion: (THRRegistrationCompletion) completion` - Регистрирует клиента на пуш-платформе MFMS. В completion будут переданы `BOOL state` - успешна ли регистрация, и `NSError *error` - в случае возникновения ошибок.
+* `(void) registerClientWithCompletion: (THRRegistrationCompletion) completion` - Регистрирует клиента на пуш-платформе MFMS, необходимо вызывать до показа чата. В completion будут переданы `BOOL state` - успешна ли регистрация, и `NSError *error` - в случае возникновения ошибок. 
 
 * `(void) show` - Показать чат Threads на полный экран. Включение\выключение анимации устанавливается параметром `THRAttributes.shouldAnimateShowNavigation`
 * `(void) showAnimated: (BOOL) animated` - Показать чат Threads на полный экран с/без анимации
