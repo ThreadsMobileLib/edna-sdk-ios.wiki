@@ -36,7 +36,7 @@
 
 #### Свойства и методы объекта Threads
 * `NSString *clientId` - Текущий идентификатор клиента
-* `NSString *clientName` - Текущее имя клиента 
+* `NSString *clientName` - Текущее имя клиента
 * `NSString *data` - Текущие кастомные данные
 * `BOOL debugLogggingEnabled` - Включено ли дебаг логирование
 * `NSString *helloTitle` - Заголовок приветствия (показывается при пустом списке сообщений)
@@ -44,5 +44,5 @@
 * `BOOL fragmented` - Показывается ли чат внутри вью (YES) или на полный экран (NO)
 * `NSInteger unreadedMessagesCount` - Возвращает количество непрочитанных сообщений
 * `void (^unreadedMessagesCountChanged)(NSInteger unreadedCount)` - Блок, который будет вызываться при измении количества непрочитанных `unreadedMessagesCount` (устанавливается [[Threads threads] setUnreadedMessagesCountChanged:^(NSInteger messagesCount) { ... }]`
+* `- (BOOL) threadsIsVisible` - Возвращает YES если чат виден на экране
 
-* `- (BOOL) threadsIsVisible` - Возвращает YES если чат виден на экране.
