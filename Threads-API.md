@@ -35,14 +35,14 @@
 * `(instancetype) threads` - Возвращает синглтон Threads
 
 #### Свойства и методы объекта Threads
-* `@property NSString *clientId` - Текущий идентификатор клиента
-* `@property NSString *clientName` - Текущее имя клиента 
-* `@property NSString *data` - Текущие кастомные данные
-* `@property BOOL debugLogggingEnabled` - Включено ли дебаг логирование
-* `@property NSString *helloTitle` - Заголовок приветствия (показывается при пустом списке сообщений)
-* `@property NSString *helloDescription` - Текст приветствия (показывается при пустом списке сообщений)
-* `@property (readonly) BOOL fragmented` - Показывается ли чат внутри вью (YES) или на полный экран (NO)
-* `@property (nonatomic, readonly) NSInteger unreadedMessagesCount` - Возвращает количество непрочитанных сообщений
-* `@property (strong, nonatomic) void (^unreadedMessagesCountChanged)(NSInteger unreadedCount)` - Блок, который будет вызываться при измении количества непрочитанных `unreadedMessagesCount` (устанавливается [[Threads threads] setUnreadedMessagesCountChanged:^(NSInteger messagesCount) { ... }]`
+* `NSString *clientId` - Текущий идентификатор клиента
+* `NSString *clientName` - Текущее имя клиента 
+* `NSString *data` - Текущие кастомные данные
+* `BOOL debugLogggingEnabled` - Включено ли дебаг логирование
+* `NSString *helloTitle` - Заголовок приветствия (показывается при пустом списке сообщений)
+* `NSString *helloDescription` - Текст приветствия (показывается при пустом списке сообщений)
+* `BOOL fragmented` - Показывается ли чат внутри вью (YES) или на полный экран (NO)
+* `NSInteger unreadedMessagesCount` - Возвращает количество непрочитанных сообщений
+* `void (^unreadedMessagesCountChanged)(NSInteger unreadedCount)` - Блок, который будет вызываться при измении количества непрочитанных `unreadedMessagesCount` (устанавливается [[Threads threads] setUnreadedMessagesCountChanged:^(NSInteger messagesCount) { ... }]`
 
 * `- (BOOL) threadsIsVisible` - Возвращает YES если чат виден на экране.
