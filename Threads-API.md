@@ -5,6 +5,7 @@
 * `(void) setClientId: (NSString *) clientId` -  Устанавливает идентификатор клиента
 * `(void) setClientName: (NSString *) clientName` - Устанавливает имя клиента. Может быть пустым для версий 0.3.3+
 * `(void) setData: (NSString *) data` - Устанавливает кастомные данные
+* `(void) setAppMarker: (NSString *) appMarker` - Устанавливает маркер приложения
 * `(void) setDebugLoggingEnabled: (BOOL) enabled` - Включение\выключение дебаг логирования, по-умолчанию - выключено
 * `(void) setHelloTitle: (NSString *) title` -  Установливает заголовок приветствия (показывается при пустом списке сообщений)
 * `(void) setHelloDescription: (NSString *) description` - Установливает текст приветствия (показывается при пустом списке сообщений)
