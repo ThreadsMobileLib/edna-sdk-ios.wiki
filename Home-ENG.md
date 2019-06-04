@@ -3,7 +3,7 @@ Message types:
 * text;
 * attached image or file;
 * text with a quote (text, image, file).
-
-Contacts:
-[https://threads.im](https://threads.im)
+<br/>
+Contacts:<br/>
+[https://threads.im](https://threads.im)<br/>
 [customer@threads.im](customer@threads.im)
