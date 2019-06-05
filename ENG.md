@@ -1,4 +1,5 @@
-
+Use sidebar on the left (ENG) to navigate through docs ->  
+  
 
 The library provides the registration of push-devices on the server, sending and reception of the messages of the types listed below and the user interface to send and receive messages.  
 Message types:  
