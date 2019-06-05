@@ -134,7 +134,7 @@ In order to prevent the conflict between chat push-notification and push-notific
 
         [self.pushAPI.appDelegate didReceiveRemoteNotification:userInfo fetchCompletionHandler:completionHandler];
 
-        //если completionHandler отсутствует, достаточно передать nil в методе ниже
+        //if completionHandler is absent, just pass nil in the method below
         THRMessageRecieveState state = [Threads didReceiveShortPush: userInfo handler: completionHandler];
         if(state == THRMessageRecieveStateAccepted) {
             NSLog(@"Short Push accepted by chat");
