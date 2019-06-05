@@ -205,7 +205,7 @@ Appearance:
 
 ## User registration
 
-Так как попытка зарегистрировать устройство на push-сервисе удается не с первого раза, проще всего написать отдельную функцию регистрации. Состояние регистрации вернется в переменной state в completion-блоке, исходя из которой можно либо открыть окно чата если `state = YES`, либо попытаться зарегистрировать пользователя еще раз при `state = NO`:
+It is better to make a separate function for user registration since usually it takes several attempts to register. The registration state is saved in the parameter `state` of the completion-block. Judging by this variable you can open the char if  `state = YES` or try registering one more time if  `state = NO`:
 
     - (void) registerAndShow {
         [Threads registerClientWithCompletion:^(BOOL state) {
@@ -216,20 +216,20 @@ Appearance:
         }];
     }
 
-Остановка получения пушей - для того чтобы перестать получать пуши для текущего `clientId` - нужно вызвать метод `[Threads logout]`.
+To stop received push notification for a particular  `clientId` call the method `[Threads logout]`.
 
-*Внимание:* Данные методы необходимо выполнять в том числе и тогда, когда происходит перелогин с одного аккаунта на другой в основном приложении
+*Attention:* these methods must be also called when the user relogs in with the other account.
 
-Вы можете показать чат в вашем приложении несколькими способами:
+You can show the chat in your application in the following ways:
 
-* `[Threads show]` - открывает чат в отдельном окне поверх вашего приложения
+* `[Threads show]` – open a chat in a separate window on top of the application
 
-* `[Threads showInView:(UIView *)view parentController:(UIViewController *)parentController bottomSpacing:(CGFloat)spacing`  - добавляет чат как дочерний контроллер на указанный `parentController` в указанный `view` (контейнер), `spacing` - высота tabBar-а приложения (для корректной работы библиотеки в самописных tabController-ах).
+* `[Threads showInView:(UIView *)view parentController:(UIViewController *)parentController bottomSpacing:(CGFloat)spacing`  -– add a chat as a child controller  of the given `parentController` inside the indicated `view` (container), `spacing` – application tabBar height (to make library work for self-made tabControllers correct).
 
 
-## Получение истории сообщений из настраиваемого источника
+## Loading history from the external source
 
-В библиотеке есть возможность получить историю сообщений из любого источника, умеющего возвращать массив сообщений в специальном формате. Для настройки источника необходимо в файле `Info.plist` основного приложения внутри словаря `PS_API_CONFIG` создать текстовое поле `PS_HISTORY_URL`
+You can load the chat history from any source that can return a set of messages in a specific format. To configure the source, create the text field `PS_HISTORY_URL` inside the dictionary `PS_API_CONFIG` in the file `Info.plist`.  
 
 Пример правильной иерархии:
 
