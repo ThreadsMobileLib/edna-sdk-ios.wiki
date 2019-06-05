@@ -10,7 +10,7 @@
 ## [[ENG]]  
 ### [[Integration]]  
 ### [[Behavior and appearance]]  
-### [[The visual scheme]]  
+### [[Visual structure]]  
 ### [[Threads API]]
 [[Change log]]
 
