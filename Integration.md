@@ -277,4 +277,4 @@ To launch chat 2:
 [Threads setAppMarker:  appMarker2];
 ```
 `THRAttributes` may be the same of different    
-**IMPORTANT:** `clientId1` and `clientid2` must be different. At the moment the multichat with the same `clientId` is not supported out-of-the-box. But the implementation of the multichat with one client is possible – to find out more contact our connection manager.  
+**IMPORTANT:** `clientId1` and `clientid2` must be different. At the moment the multichat with the same `clientId` is not supported out-of-the-box. But the implementation of the multichat with one client is possible – to find out more contact your deployment manager.  
