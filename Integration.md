@@ -231,7 +231,7 @@ You can show the chat in your application in the following ways:
 
 You can load the chat history from any source that can return a set of messages in a specific format. To configure the source, create the text field `PS_HISTORY_URL` inside the dictionary `PS_API_CONFIG` in the file `Info.plist`.  
 
-Пример правильной иерархии:
+Example of the correct hierarchy:
 
     <key>PS_API_CONFIG</key>
     	<dict>
@@ -241,41 +241,40 @@ You can load the chat history from any source that can return a set of messages 
     		...
 	</dict>
 
-Значением поля `PS_HISTORY_URL` должна быть валидная ссылка на датастор.
+The value of `PS_HISTORY_URL` must be a valid link to a datastore.
 
-*Внимание:* Сылка должна заканчиваться символом `/` и не должна заказчиваться на `history`.
+*Attention:* Сthe link must end with the symbol `/` and not end with `history`.
 
-### Пользовательские HTTP-заголовки
+### Custom HTTP-headers
 
-Настраиваемый источник истории сообщений может потребовать отправку дополнительных HTTP-заголовков. Для этого необходимо задать соответствующий атрибут под названием `customHTTPHeadersForDataStore`.
+The custom history source can require additional HTTP-headers. To do so you need to set attribute `customHTTPHeadersForDataStore`.
 
-Это объект класса `NSDictionary`, где ключами и значениями выступают `NSString`. Чтобы задать пользовательские HTTP-заголовки, достаточно проинициализировать переменную `customHTTPHeadersForDataStore`:
+This is the object of the class `NSDictionary`, where keys and values are `NSString`. To set customer HTTP-headers, just initialize the variable `customHTTPHeadersForDataStore`:
 
     attrs.customHTTPHeadersForDataStore =
       @{@"http_header_key_1" : @"http_header_value_1",
       @"http_header_key_2" : @"http_header_value_2"};
 
 
-### Подключение нескольких приложений к одному серверу
+### Connection of several application to one server
 
-Threads поддерживает подключение нескольких приложений к одному серверу. Для этого нужно настроить идентификатор `appMarker` на сервере и в приложениях.
-В iOS приложении: 
+Threads supports the connection of several applications to one server. To do so Set an identifier `appMarker` on a sever and application.  
+iOS application:  
 ```
 [Threads setAppMarker:  appMarker]
 ```
-В качестве `appMarker` может быть любая уникальная строка. `appMarker` должен быть одинаковым у соответствующих Android и iOS приложений.
+The value of `appMarker` can be any unique string. `appMarker` must be the same for the related Android and iOS applications..
 
-### Интеграции нескольких чатов в одном приложении:
-Для реализации мультичата нужно задавать `clientId` и `appMarker` перед открытием соответсвующего чата
-Например для запуска чата 1:
+### Integration of several chats within one application:
+To implement multichat set `clientId` and `appMarker` before opening of the chat. For example, to launch chat 1:
 ```
 [Threads setClientId: clientId1];
 [Threads setAppMarker:  appMarker1];
 ```
-Для запуска чата 2:
+To launch chat 2:
 ```
 [Threads setClientId: clientId2];
 [Threads setAppMarker:  appMarker2];
 ```
-`THRAttributes` могут быть одинаковые, могут быть различные  
-**Важно:** `clientId1` и `clientid2` должны быть различными. На данный момент из коробки не поддерживается мультичат с одним и тем же `clientId`. Но реализация мультичата с одним клиентом при этом возможна - для этого свяжитесь с вашим менеджером подключения.  
+`THRAttributes` may be the same of different    
+**IMPORTANT:** `clientId1` and `clientid2` must be different. At the moment the multichat with the same `clientId` is not supported out-of-the-box. But the implementation of the multichat with one client is possible – to find out more contact our connection manager.  
