@@ -65,78 +65,78 @@ Also you need to turn on the visibility of the navigation bar because the button
 You can set the following attributes:
 
 #### Navigation behavior
-   * `shouldAnimateShowNavigation` - показывать ли анимацию открытия чата (полный экран)
-   * `shouldAnimatePopNavigation` - показывать ли анимацию закрытия чата (полный экран)
+   * `shouldAnimateShowNavigation` - show animation of chat opening (full screen)
+   * `shouldAnimatePopNavigation` - show animation of chat closing (full screen)
 
-#### Внешний вид navigationBar  
-   * `statusBarStyle` - стиль статус бара, применяется только при интеграции чата на полный экран `default: UIStatusBarStyleLightContent`
-   * `navigationBarVisible` - признак, определяет, отображается ли шапка чата (по умолчанию скрыта)
-   * `navigationBarBackgroundColor` - фоновый цвет шапки чата
-   * `navigationBarTintColor` - цвет шрифта и иконок в шапке чата
-   * `navigationBarItemFont` - шрифт кнопок в шапке чата
-   * `navigationBarTitleFont` - шрифт основного текста в шапке чата
-   * `navigationBarSubtitleFont` - шрифт подзаголовка в шапке чата
-   * `chatStateNotConnectedTitle` - заголовок чата при отсутствии связи, по умолчанию "Контакт центр"
-   * `chatStateReadyTitle` - заголовок чата готового к работе, по умолчанию "Контакт центр"
-   * `navigationBarSubtitleShowOrgUnit` - показывать ли подразделение агента, по-умолчанию выключено
+#### Appearance of navigationBar  
+   * `statusBarStyle` - style of status bar, used only in a full screen mode `default: UIStatusBarStyleLightContent`
+   * `navigationBarVisible` - пnavigation bar visibility (hidden by default)
+   * `navigationBarBackgroundColor` - the background color of the navigation bar
+   * `navigationBarTintColor` - the color of font and icons in the navigation bar
+   * `navigationBarItemFont` - the font in the buttons in the navigation bar
+   * `navigationBarTitleFont` - the font of the title in the navigation bar
+   * `navigationBarSubtitleFont` - the font of the subtitle in the navigation bar
+   * `chatStateNotConnectedTitle` - chat title in case of disconnection, by default "Contact center"
+   * `chatStateReadyTitle` - chat title when ready to work, by default "Contact center"
+   * `navigationBarSubtitleShowOrgUnit` - show agent department, by default disabled
 
-#### Приветственный экран (отображается, пока в чате нет сообщений)
-   * `backgroundColor` - фоновый цвет чата
-   * `placeholderImage` - изображение на пустом экране
-   * `placeholderTitleColor` - цвет основного текста на пустом экране
-   * `placeholderSubtitleColor` - цвет описания на пустом экране
-   * `placeholderTitleFont` - шрифт основного текста на пустом экране
-   * `placeholderSubtitleFont` - шрифт описания на пустом экране
+#### Appearance of placeholder (displayed when no messages in chat)
+   * `backgroundColor` - background color of the chat
+   * `placeholderImage` - the image on the placeholder
+   * `placeholderTitleColor` - the color of the title
+   * `placeholderSubtitleColor` - the color of the subtitle
+   * `placeholderTitleFont` - the font of the title
+   * `placeholderSubtitleFont` - the font of the subtitle
 
-#### Внешний вид поля ввода сообщения
-   * `attachButtonColor` - основной цвет кнопки отправки файла
-   * `attachButtonHighlightColor` - цвет нажатой кнопки отправки файла
-   * `sendButtonColor` - основной цвет отправки сообщений
-   * `sendButtonHighlightColor` - цвет нажатой кнопки отправки сообщений
-   * `sendButtonDisabledColor` - цвет неактивной кнопки отправки сообщений
-   * `sendButtonFont` - шрифт на кнопке отправки сообщений
-   * `myMessageFont` - шрифт текста набираемого сообщения
-   * `toolbarTintColor` - цвет подсветки элементов в цитируемом сообщении 
-   * `toolbarQuotedMessageAuthorFont` - шрифт для имени автора в цитируемом сообщении 
-   * `toolbarQuotedMessageFont` - шрифт для текста цитируемого сообщения
-   * `toolbarQuotedMessageAuthorColor` - цвет для имени автора в цитируемом сообщении 
-   * `toolbarQuotedMessageColor` - цвет для текста цитируемого сообщения
+#### Appearance of the input field
+   * `attachButtonColor` - the title of the send file button
+   * `attachButtonHighlightColor` - the color of the pressed send file button
+   * `sendButtonColor` - оthe main color of the send button
+   * `sendButtonHighlightColor` - the color of the pressed send button
+   * `sendButtonDisabledColor` - the color of the inactive send button
+   * `sendButtonFont` - the font of the send button
+   * `myMessageFont` - the font of typed message
+   * `toolbarTintColor` - the color of the background of elements in the quoted message 
+   * `toolbarQuotedMessageAuthorFont` - the font of author’s name in the quoted message
+   * `toolbarQuotedMessageFont` - the font of the text of the quoted message
+   * `toolbarQuotedMessageAuthorColor` - the color of author’s name in the quoted message 
+   * `toolbarQuotedMessageColor` - the color of the text of the quoted message
 
-#### Внешний вид индикатора ожидания оператора
-   * `waitingSpecialistSpinnerColor` - цвет индикатора загрузки
-   * `waitingSpecialistBgColor` - цвет фона индикатора загрузки
-   * `waitingSpecialistBorderColor` - цвет границ индикатора загрузки
-   * `waitingSpecialistBorderWidth` - толщина границ индикатора загрузки
-   * `showWaitingForSpecialistProgress` - признак, отображать ли индикатор загрузки при поиске оператора
+#### Appearance of the waiting for operator indicator
+   * `waitingSpecialistSpinnerColor` - the color of the indicator
+   * `waitingSpecialistBgColor` - the background color of the indicator
+   * `waitingSpecialistBorderColor` - the border color of the indicator
+   * `waitingSpecialistBorderWidth` - the border width of the indicator
+   * `showWaitingForSpecialistProgress` - show the indicator while searching for operator
 
-#### “Общие” настройки сообщений
+#### General message settings
 
-   * `bubbleMessageFont` -  шрифт в текстах сообщений
-   * `bubbleTimeFont` - шрифт времени отправки сообщения
-   * `failedMessageFont` - шрифт для предупреждения "Сообщение не отправлено"
-   * `messageHeaderFont` - шрифт для даты сообщений
-   * `quoteAuthorFont` - шрифт для имени автора цитированного сообщения
-   * `quoteMessageFont` - шрифт для текста цитированного сообщения
-   * `quoteTimeFont` - шрифт для времени цитированного сообщения
-   * `quoteFilesizeFont` - шрифт для размера цитированоого файла
-   * `messageBubbleFilledMaskImage` - изображение маски для сообщений (png-файл, заполненный бабл с прозрачным фоном)
-   * `messageBubbleStrokedMaskImage` - изображение маски для сообщений (png-файл, контур бабла с прозрачным фоном)
-   * `emptyImageColor` - цвет незагруженного изображения
-   * `commonMessageAvatarSize` - размер аватара несистемного сообщения в pt.
-   * `timeAndStatusBackgroundColor` - цвет подложки статуса и времени на сообщениях с картинкой
+   * `bubbleMessageFont` -  the message font
+   * `bubbleTimeFont` - the font of the message sending timestamp
+   * `failedMessageFont` – the font of the warning "Message not sent"
+   * `messageHeaderFont` - the font of the message date
+   * `quoteAuthorFont` - the font of quoted message author’s name
+   * `quoteMessageFont` - font of quoted message
+   * `quoteTimeFont` - the font of quoted message time
+   * `quoteFilesizeFont` - the font of the quoted file size
+   * `messageBubbleFilledMaskImage` - the image of the message mask (png-file, filled bubble with transparent background)
+   * `messageBubbleStrokedMaskImage` - the image of the message mask (png-file, outline of the bubble with transparent background)
+   * `emptyImageColor` - the color of an unloaded image
+   * `commonMessageAvatarSize` - the avatar size of non-system notifications in pt.
+   * `timeAndStatusBackgroundColor` - the color of status background and time of the messages containing image
 
-#### Системные сообщения
-   * `systemMessageAvatarSize` - размер аватара в системном сообщении
-   * `specialisConnectTitleFont` - шрифт текста с именем подключившегося оператора
-   * `specialisConnectSubtitleFont` - шрифт дополнительного текста под именем оператора ("подключился к диалогу")
-   * `specialisConnectTitleColor` - цвет текста с именем подключившегося оператора
-   * `specialisConnectSubtitleColor` - цвет дополнительного текста под именем оператора ("подключился к диалогу")
-   * `typingText` - текст, для индикатора тайпинга (если текст будет не задан, будет отображаться стандартная для чата анимированная view)
-   * `typingTextFont` - шрифт текста тайпинга
-   * `typingTextColor` - цвет текста тайпинга
+#### System notifications
+   * `systemMessageAvatarSize` - the avatar size of system notifications
+   * `specialisConnectTitleFont` - the font of the name of a connected operator
+   * `specialisConnectSubtitleFont` - the font of the additional text below operator’s name ("joined the chat")
+   * `specialisConnectTitleColor` - the color of the name of connected operator
+   * `specialisConnectSubtitleColor` - the color of the additional text below operator’s name ("joined the chat")
+   * `typingText` – text to show typing (if not set, the standard animated view will be displayed)
+   * `typingTextFont` - the font of typing text
+   * `typingTextColor` - the color of typing text
    * `scheduleIcon` - иконка системного сообщения "Чат недоступен"
-   * `scheduleAlertColor` - цвет текста системного сообщения "Чат недоступен"
-   * `scheduleAlertFont` - шрифт текста системного сообщения "Чат недоступен"
+   * `scheduleAlertColor` – the icon of the system notification “Chat is unavailable"
+   * `scheduleAlertFont` - the font of the system notification “Chat is unavailable"
 
 #### Входящие сообщения
    * `incomingBubbleStroked` - (BOOL) должен ли фон входящего сообщения быть контурным
