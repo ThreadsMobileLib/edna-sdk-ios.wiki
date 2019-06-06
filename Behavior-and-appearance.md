@@ -195,50 +195,50 @@ You can set the following attributes:
    * `searchMessageFileTextFont` – the font of a file name in a found message
    * `searchMessageMatchTextFont` – the font of matching text in a found message 
 
-#### Отправка фотографий в чат
-   * `photoPickerToolbarTintColor` - цвет кнопок "Отправить" и “Отменить” на экранах выбора фотографий и альбомов
-   * `photoPickerToolbarButtonFont` - шрифт текста кнопок "Отправить" и “Отменить” на экранах выбора фотографий и альбомов
-   * `photoPickerCheckmarkIcon` - иконка для отмеченной для отправки фотографии
-   * `photoPickerEmptyCheckmarkIcon` - иконка для неотмеченной для отправки фотографии
-   * `photoPickerSheetTextColor` - цвет шрифта в pickerSheet-е со списком фотографий
-   * `photoPickerSheetTextFont` - шрифт в pickerSheet-е со списком фотографий
+#### Sending photos to chat
+   * `photoPickerToolbarTintColor` - the color of buttons "Send" and “Cancel” on the screens of photo and album selection
+   * `photoPickerToolbarButtonFont` - the font of buttons "Send" and “Cancel” on the screens of photo and album selection
+   * `photoPickerCheckmarkIcon` - the icon of the photo marked for sending
+   * `photoPickerEmptyCheckmarkIcon` - the icon of the photo unmarked for sending
+   * `photoPickerSheetTextColor` - the text color of pickerSheet with list of photos
+   * `photoPickerSheetTextFont` - the font of pickerSheet with list of photos
 
 #### Просмотр файла\изображения
-   * `fileViewerNavBarBackgroundColor` - цвет навбара на экране просмотра файлов\изображений 
-   * `fileViewerNavBarTintColor` - цвет контролов навбара
-   * `fileViewerBackgroundColor` - цвет фона
-   * `fileViewerTitleColor` - цвет заголовка 
-   * `fileViewerTitleFont` - шрифт заголовка
+   * `fileViewerNavBarBackgroundColor` - the color of the navigation bar on the screen of media and files view
+   * `fileViewerNavBarTintColor` - the color of navigation bar controllers
+   * `fileViewerBackgroundColor` – background color
+   * `fileViewerTitleColor` – title color
+   * `fileViewerTitleFont` – title font
 
-#### Опросы
-   * `surveyTextColor` - цвет основного текста опроса
-   * `surveyTextFont` - шрифт основного текста опроса
-   * `surveyCompletionColor` - цвет текста завершения опроса
-   * `surveyCompletionFont` - шрифт текста завершения опроса
-   * `iconStarRatingEmty` - иконка заполненного рейтинга - передавать как темплейт `imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate`
-   * `iconStarRatingFull` - иконка пустого рейтинга - передавать как темплейт `imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate`
-   * `starRatingColorEnabled` - цвет заполненной иконки рейтинга опроса
-   * `starRatingColorDisabled` - цвет пустой иконки рейтинга опроса
-   * `starRatingColorCompleted` - цвет иконки рейтинга завершенного опроса
-   * `iconLikeEmpty` - иконка не выбранного положительного ответа бинарного опроса - передавать как темплейт `imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate`
-   * `iconLikeFull` - иконка выбранного положительного ответа бинарного опроса - передавать как темплейт `imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate`
-   * `iconDislikeEmpty` - иконка не выбранного отлицательного ответа бинарного опроса - передавать как темплейт `imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate`
-   * `iconDislikeFull` - иконка выбранного отрицательного ответа бинарного опроса - передавать как темплейт `imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate`
-   * `likeRatingColorEnabled` - цвет выбранной иконки ответа на бинарный опрос
-   * `likeRatingColorDisabled` - цвет не выбранной иконки ответа на бинарный опрос
-   * `likeRatingColorCompleted` - цвет иконки выбранного ответа завершенного бинарного опроса
-   * `likeLabelOnStarColor` - цвет текста на иконке завершенного опроса
-   * `likeLabelUnderStarColor` - цвет текста под иконкой завершенного опроса
+#### Surveys
+   * `surveyTextColor` - the color of the main text of a survey
+   * `surveyTextFont` - the font of the main text of a survey
+   * `surveyCompletionColor` - the color of the text of survey ending
+   * `surveyCompletionFont` - the font of the text of survey ending
+   * `iconStarRatingEmty` - the icon of the filled rating – pass as template `imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate`
+   * `iconStarRatingFull` - the icon of the unfilled rating – pass as template `imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate`
+   * `starRatingColorEnabled` -the color of the filled survey icon
+   * `starRatingColorDisabled` - the color of the unfilled survey icon
+   * `starRatingColorCompleted` – the color of an icon of the finished survey
+   * `iconLikeEmpty` - the icon of an unselected positive answer in a binary survey - pass as template `imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate`
+   * `iconLikeFull` - the icon of a selected positive answer in a binary survey - pass as template  `imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate`
+   * `iconDislikeEmpty` - the icon of an unselected negative answer in a binary survey - pass as template `imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate`
+   * `iconDislikeFull` - the icon of a selected negative answer in a binary survey - pass as template  `imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate`
+   * `likeRatingColorEnabled` - the color of a selected icon of an answer to the binary survey
+   * `likeRatingColorDisabled` - the color of an unselected icon of an answer to the binary survey
+   * `likeRatingColorCompleted` - the color of icon of the selected answer of the finished survey
+   * `likeLabelOnStarColor` - the color of the text inside the icon of the finished survey
+   * `likeLabelUnderStarColor` - the color of the text below the icon of the finished survey
 
-#### Опрос досрочного завершения обращения
-   * `closeThreadSurveyText` - текст запроса
-   * `closeThreadSurveyAnswerClose` - текст ответа, закрывающего обращение
-   * `closeThreadSurveyAnswerContinue` - текст ответа, продолжающего обращение
+#### Request to close the chat
+   * `closeThreadSurveyText` - the text of the request
+   * `closeThreadSurveyAnswerClose` - the text of an answer closing the chat
+   * `closeThreadSurveyAnswerContinue` - the text of an answer continuing the chat
 
 #### Дополнительные параметры
-   * `canShowSpecialistInfo` - можно ли открыть экран с информацией об операторе
-   * `navigationBarVisible` - видимость шапки (навигейшн бара)
-   * `canShowDebugScreen` - разрешен ли просмотр debug-экрана
-   * `customHTTPHeadersForDataStore` - набор пользовательских HTTP-заголовков для датастора
-   * `historyLoadingCount` - количество сообщений, загружаемых при запросе истории
-   * `refreshColor` - цвет индикатора подгрузки сообщений
+   * `canShowSpecialistInfo` - can operator information be viewed
+   * `navigationBarVisible` - navigation bar visibility
+   * `canShowDebugScreen` - рcan the debug-screen be viewed
+   * `customHTTPHeadersForDataStore` - нthe set of HTTP-headers for a datastore
+   * `historyLoadingCount` - the number of messages loaded upon history request
+   * `refreshColor` – the color of indicator of message uploading
