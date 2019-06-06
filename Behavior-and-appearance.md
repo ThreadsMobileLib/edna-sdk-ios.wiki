@@ -138,62 +138,62 @@ You can set the following attributes:
    * `scheduleAlertColor` – the icon of the system notification “Chat is unavailable"
    * `scheduleAlertFont` - the font of the system notification “Chat is unavailable"
 
-#### Входящие сообщения
-   * `incomingBubbleStroked` - (BOOL) должен ли фон входящего сообщения быть контурным
-   * `incomingBubbleColor` - цвет фона/контура входящего сообщения
-   * `incomingBubbleTextColor` - цвет текста входящего сообщения
-   * `incomingTimeColor` - цвет времени отправки входящего сообщения
-   * `showIncomingAvatar` - показывать ли аватар специалиста во входящих сообщениях
-   * `incomingQuoteSeparatorColor` - цвет вертикальной черты во входящем сообщении с цитатой
-   * `incomingQuoteAuthorColor` - цвет имени автора во входящем сообщении с цитатой
-   * `incomingQuoteMessageColor` - цвет текста во входящем сообщении  с цитатой
-   * `incomingQuoteTimeColor` - цвет времени отправки во входящем сообщении  с цитатой
-   * `incomingQuoteFilesizeColor` - цвет размера файла во входящем сообщении с цитатой
-   * `incomingFileIconTintColor` - цвет иконки файла во входящем сообщении 
-   * `incomingFileIconBgColor` - фон индикатора загрузки файла во входящем сообщении
-   * `incomingMediaTimeColor` - цвет времени отправки во входящем сообщении с ка
-   * `incomingBubbleLinkColor` - цвет ссылок
+#### Incoming messages
+   * `incomingBubbleStroked` - (BOOL) should the background of the incoming message be an outline
+   * `incomingBubbleColor` - the color of background/outline of an incoming message
+   * `incomingBubbleTextColor` - the color of text of incoming message
+   * `incomingTimeColor` - the color of time of incoming message
+   * `showIncomingAvatar` - whether to show the avatar of an operator in incoming messages
+   * `incomingQuoteSeparatorColor` - the color of a vertical line in the incoming message with quote
+   * `incomingQuoteAuthorColor` - the color of a author’s name in the incoming message with quote
+   * `incomingQuoteMessageColor` - the color of text of the incoming message with quote
+   * `incomingQuoteTimeColor` - the color of the time of sending of the incoming message with quote
+   * `incomingQuoteFilesizeColor` - the color of file size in the incoming message with quote
+   * `incomingFileIconTintColor` - the color of an icon in the incoming message
+   * `incomingFileIconBgColor` - the background of the indicator of file loading in the incoming message with image
+   * `incomingMediaTimeColor` - цthe color of the time of sending of incoming message with image
+   * `incomingBubbleLinkColor` – the color of links
 
-#### Исходящие сообщения
-   * `failedBubbleStroked` - (BOOL) должен ли фон неотправленного сообщения быть контурным
-   * `failedBubbleColor` - цвет фона/контура неотправленного сообщения
-   * `outgoingBubbleStroked` - (BOOL) должен ли фон отправленного сообщения быть контурным
-   * `outgoingBubbleColor` - цвет фона/контура отправленного сообщения
-   * `outgoingBubbleTextColor` - цвет текста отправленного сообщения
-   * `outgoingTimeColor` - цвет времени отправки исходящего сообщения
-   * `outgoingPendingStatusColor`, `outgoingDeliveredStatusColor`, `outgoingReadStatusColor` - цвета иконок статусов отправки сообщения
-   * `avatarPlaceholderImage` - заглушка для несуществующих аватаров
-   * `outgoingQuoteSeparatorColor` - цвет разделителя в исходящем сообщении с цитатой
-   * `outgoingQuoteAuthorColor` - цвет имени автора в исходящем сообщении с цитатой
-   * `outgoingQuoteMessageColor` - цвет текста цитаты в исходящем сообщении 
-   * `outgoingQuoteTimeColor` - цвет времени отправки цитированного исходящего сообщения
-   * `outgoingQuoteFilesizeColor` - цвет размера файла в цитированном исходящем сообщении
-   * `outgoingMediaTimeColor` - цвет времени отправки исходящего сообщения с картинкой
-   * `outgoingMediaPendingStatusColor`, `outgoingMediaDeliveredStatusColor`, `outgoingMediaReadStatusColor` - цвета иконок статусов отправки сообщений с картинкой
-   * `outgoingBubbleLinkColor` - цвет ссылок
+#### Outgoing messages
+   * `failedBubbleStroked` - (BOOL) should the background of unsent message be an outline
+   * `failedBubbleColor` - the color of background/outline of an unsent message
+   * `outgoingBubbleStroked` - (BOOL) should the background of a sent message be an outline
+   * `outgoingBubbleColor` - the color of background/outline of a sent message
+   * `outgoingBubbleTextColor` - the color of the text of a sent message
+   * `outgoingTimeColor` - цthe color of the time of a sent message
+   * `outgoingPendingStatusColor`, `outgoingDeliveredStatusColor`, `outgoingReadStatusColor` - the color of icons showing statuses of message delivery
+   * `avatarPlaceholderImage` - the placeholder for non-existing avatars
+   * `outgoingQuoteSeparatorColor` - the color of a delimiter in an outgoing message containing a quote
+   * `outgoingQuoteAuthorColor` - the color of author’s name of an outgoing message containing a quote
+   * `outgoingQuoteMessageColor` - the color of text of a quote in an outgoing message 
+   * `outgoingQuoteTimeColor` - the color of time of sending of quoted outgoing message
+   * `outgoingQuoteFilesizeColor` - the color of file size in a quoted outgoing message
+   * `outgoingMediaTimeColor` - the color of time of sending of outgoing message with an image
+   * `outgoingMediaPendingStatusColor`, `outgoingMediaDeliveredStatusColor`, `outgoingMediaReadStatusColor` - the color of icons showing delivery statuses of a message containing image
+   * `outgoingBubbleLinkColor` - the color of links
 
-#### Поиск сообщений
-   * `searchScopeBarTintColor` - цвет подсветки scopeBar-а экрана поиска сообщений (переключение режимов поиска - сообщения, изображения, файлы)
-   * `searchBarTextColor` - цвет текста в строке поиска
-   * `searchBarTintColor` - цвет каретки в строке поиска
-   * `searchScopeBarFont` - шрифт текста в scopeBar-е
-   * `searchBarTextFont` - шрифт текста в строке поиска
-   * `clearSearchIcon` - иконка для кнопки "Очистить" в строке поиска
-   * `findedMessageHeaderTextColor` - цвет текста в шапке таблицы с результатами поиска
-   * `findedMessageHeaderBackgroundColor` - фон шапки таблицы с результатами поиска
-   * `findedMessageHeaderTextFont` - шрифт текста в шапке таблицы с результатами поиска
-   * `findMoreMessageTextColor` - цвет текста в кнопке "Найти еще" в поиске
-   * `findMoreMessageTextFont` - шрифт текста в кнопке "Найти еще" в поиске
-   * `searchMessageAuthorTextColor` - цвет имени автора найденного сообщения
-   * `searchMessageTextColor` - цвет текста найденного сообщения
-   * `searchMessageDateTextColor` - цвет даты отправки найденного сообщения
-   * `searchMessageFileTextColor` - цвет имени файла в найденном сообщении
-   * `searchMessageMatchTextColor` - цвет "совпадения" поискового запроса в тексте найденного сообщения (если поисковый запрос “Прив”, в сообщении с текстом “Привет” подстрока”Прив” выделится этим цветом)
-   * `searchMessageAuthorTextFont` - шрифт имени автора найденного сообщения
-   * `searchMessageTextFont` - шрифт текста найденного сообщения
-   * `searchMessageDateTextFont` - шрифт даты отправки найденного сообщения
-   * `searchMessageFileTextFont` - шрифт имени файла в найденном сообщении
-   * `searchMessageMatchTextFont` - шрифт "совпадения" поискового запроса в тексте найденного сообщения 
+#### Message search
+   * `searchScopeBarTintColor` - the color of the highlight of the scopeBar of the message search screen (switching if search modes - messages, images, files)
+   * `searchBarTextColor` - the color of text inside the input field
+   * `searchBarTintColor` - the color of carriage in the search bar
+   * `searchScopeBarFont` - the font of text in the scopeBar
+   * `searchBarTextFont` - the font of the text in the search bar
+   * `clearSearchIcon` - the icon of the button "Clear" in the search bar
+   * `findedMessageHeaderTextColor` - the color of the text in the header of the search result table
+   * `findedMessageHeaderBackgroundColor` - the background of the header of the search result table
+   * `findedMessageHeaderTextFont` - the font of the header of the search result table
+   * `findMoreMessageTextColor` - the color of text in the button "Find more" in the search bar
+   * `findMoreMessageTextFont` - the font of text in the button "Find more" in the search bar
+   * `searchMessageAuthorTextColor` - the color of author’s name of a found message
+   * `searchMessageTextColor` - the color of text of a found message
+   * `searchMessageDateTextColor` - the color of date of sending of a found message
+   * `searchMessageFileTextColor` - the color of file name in a found message
+   * `searchMessageMatchTextColor` - the color of a matching text in a found message (if a search request is “Hel”, the text “Hel” will be highlighted in the string “Hello” of a found message)
+   * `searchMessageAuthorTextFont` - the font of author’s name of a found message
+   * `searchMessageTextFont` – the font of the text of a found message
+   * `searchMessageDateTextFont` – the font of a date of sending of found message
+   * `searchMessageFileTextFont` – the font of a file name in a found message
+   * `searchMessageMatchTextFont` – the font of matching text in a found message 
 
 #### Отправка фотографий в чат
    * `photoPickerToolbarTintColor` - цвет кнопок "Отправить" и “Отменить” на экранах выбора фотографий и альбомов
