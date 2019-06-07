@@ -2,7 +2,7 @@
 ### [[Интеграция]]  
 ### [[Настройки поведения и внешнего вида]]  
 ### [[Графическая схема настроек внешнего вида]]  
-### [[Threads API]]
+### [[Threads API (рус)]]
 [[История изменений]]
 
 [[Интеграция (v0.3.X)]] 
@@ -11,7 +11,7 @@
 ### [[Integration]]  
 ### [[Behavior and appearance]]  
 ### [[Visual layout]]  
-### [[Threads API]]
+### [[Threads API (eng)]]
 [[Change log]]
 
 [[Integration (v0.3.X)]] 
