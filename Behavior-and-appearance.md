@@ -11,8 +11,8 @@ if ([Threads isThreadsOriginPush: (NSDictionary*) userInfo]) {
 ### Setting the text on the empty chat screen
 
 Call the following methods to set the text on the empty chat screen 
-* `[Threads setHelloTitle:@"Заголовок”]` - title, short text of the large font
-* `[Threads setHelloDescription:@”Описание”]` - subtitle, longer text of the smaller font
+* `[Threads setHelloTitle:@"Title”]` - title, short text of the large font
+* `[Threads setHelloDescription:@”Subtitle”]` - subtitle, longer text of the smaller font
 
 ### Tracking of the number of unread messages
 You can acquire the number of the unread messages in the following way:  
@@ -134,7 +134,7 @@ You can set the following attributes:
    * `typingText` – text to show typing (if not set, the standard animated view will be displayed)
    * `typingTextFont` - the font of typing text
    * `typingTextColor` - the color of typing text
-   * `scheduleIcon` - иконка системного сообщения "Чат недоступен"
+   * `scheduleIcon` – the icon of the system notification “Chat is unavailable"
    * `scheduleAlertColor` – the icon of the system notification “Chat is unavailable"
    * `scheduleAlertFont` - the font of the system notification “Chat is unavailable"
 
@@ -203,7 +203,7 @@ You can set the following attributes:
    * `photoPickerSheetTextColor` - the text color of pickerSheet with list of photos
    * `photoPickerSheetTextFont` - the font of pickerSheet with list of photos
 
-#### Просмотр файла\изображения
+#### View files and media
    * `fileViewerNavBarBackgroundColor` - the color of the navigation bar on the screen of media and files view
    * `fileViewerNavBarTintColor` - the color of navigation bar controllers
    * `fileViewerBackgroundColor` – background color
@@ -235,7 +235,7 @@ You can set the following attributes:
    * `closeThreadSurveyAnswerClose` - the text of an answer closing the chat
    * `closeThreadSurveyAnswerContinue` - the text of an answer continuing the chat
 
-#### Дополнительные параметры
+#### Additional parameters
    * `canShowSpecialistInfo` - can operator information be viewed
    * `navigationBarVisible` - navigation bar visibility
    * `canShowDebugScreen` - рcan the debug-screen be viewed
