@@ -13,44 +13,42 @@
       "customField":"customValue"
     }
     ```
-* `(void) setAppMarker: (NSString *) appMarker` - Устанавливает маркер приложения (используется для подключения нескольких приложений к одному серверу или реализации нескольких чатов в одном приложении)
-* `(void) setDebugLoggingEnabled: (BOOL) enabled` - Включение\выключение дебаг логирования, по-умолчанию - выключено
-* `(void) setHelloTitle: (NSString *) title` -  Установливает заголовок приветствия (показывается при пустом списке сообщений)
-* `(void) setHelloDescription: (NSString *) description` - Установливает текст приветствия (показывается при пустом списке сообщений)
-* `(void) registerClientWithCompletion: (THRRegistrationCompletion) completion` - Регистрирует клиента на пуш-платформе MFMS. В completion будут переданы `BOOL state` - успешна ли регистрация, и `NSError *error` - в случае возникновения ошибок. Необходимо вызывать до показа чата - если регистрация не прошла - чат работать не будет.
+* `(void) setAppMarker: (NSString *) appMarker` - set the application marker (used to connect several applications to one server and enable multichat)
+* `(void) setDebugLoggingEnabled: (BOOL) enabled` - turn on/off debug-logging, by default switched off
+* `(void) setHelloTitle: (NSString *) title` -  set the title of the welcome message (displayed when the message list is empty)
+* `(void) setHelloDescription: (NSString *) description` - - set the text of the welcome message (displayed when the message list is empty)
+* `(void) registerClientWithCompletion: (THRRegistrationCompletion) completion` - register the client on the push platform MFMS. The result of the registration will be saved in the `completion` (BOOL state) – success or failure, `NSError *error` will contain the error information in case of an error. Must be called before showing the chat (if registration is unsuccessful, the chat will not be working)
+* `(void) show` - show the Threads chat full screen. To turn on/off the animation use the variable `THRAttributes.shouldAnimateShowNavigation`
+* `(void) showAnimated: (BOOL) animated` - show the Threads chat full screen without/with animation
+* `(void) showInView: (UIView *) view parentController: (UIViewController *) parentController bottomSpacing: (CGFloat) spacing` - show the Threads chat inside the view. `bottomSpacing` defines the screen bottom margin (e.g. when using the tabs in the parent application)
+* `(void) dismissFromCurrentView` - hide the Threads chat shown inside the view
+* `(void) logout` - log out the current client – application will stop receiving messages from this client
+* `(void) logout: (NSString*) clientId` - log out the client of a give client ID
+* `(void) clearCachedFiles` - clear the local cache of images
+* `(NSString *) version` - return the version of the Threads library
 
-* `(void) show` - Показать чат Threads на полный экран. Включение\выключение анимации устанавливается параметром `THRAttributes.shouldAnimateShowNavigation`
-* `(void) showAnimated: (BOOL) animated` - Показать чат Threads на полный экран с/без анимации
-* `(void) showInView: (UIView *) view parentController: (UIViewController *) parentController bottomSpacing: (CGFloat) spacing` - Показать чат Threads внутри вью. `bottomSpacing` определяет отсуп снизу экрана (например при использовании табов в родительском приложении)
-* `(void) dismissFromCurrentView` - Скрыть чат Threads, показанный внутри вью.
-* `(void) logout` - Разлогинить текущего клиента - приложение перестанет получать сообщения для этого клиента.
-* `(void) logout: (NSString*) clientId` - Разлогинить клиента с конкретным идентификатором
+* `(void) showToolbarAnimated:(BOOL)animated` - show input toolbar (e.g. after hiding the side menu)
+* `(void) hideToolbarAnimated:(BOOL)animated` - hide input toolbar (e.g. after showing the side menu)
 
-* `(void) clearCachedFiles` - Очистить локальный кэш картинок
-* `(NSString *) version` - Возвращает версию библиотеки Threads
+* `(void) showKeyboard` - show keypad
+* `(void) hideKeyboard` - hide keypad
 
-* `(void) showToolbarAnimated:(BOOL)animated` - Показать тулбар ввода (например после скрытия бокового меню)
-* `(void) hideToolbarAnimated:(BOOL)animated` - Спрятать тулабр ввода (например после открытия бокового меню)
+* `(void) setMessageInputInset:(CGFloat)inset animated:(BOOL)animated` - set the bottom margin (to show the chat in the view)
 
-* `(void) showKeyboard` - Показать клавиатуру
-* `(void) hideKeyboard` - Спрятать клавиатуру
+* `(THRMessageRecieveState) didReceiveShortPush: (NSDictionary *) dict handler: (thr_nullable THRShortPushHandler) handler` - the receiver of short push notifications – must be called upon receiving notifications from APNS. Returns `sTHRMessageRecieveState` - `THRMessageRecieveStateAccepted` if a message is recognized as the one belonging to the Threads library, `THRMessageRecieveStateNotAccepted` – a message is not recognized
 
-* `(void) setMessageInputInset:(CGFloat)inset animated:(BOOL)animated` - Установить отсуп снизу экрана (для показа чата во вью)
+* `(THRMessageRecieveState) didReceiveFullPush: (PushNotificationMessage *) message` - the receiver of full push notifications, must be called upon receiving messages from PushServerAPI in the method `setOnPushMessagesReceived`. Returns `sTHRMessageRecieveState` - `THRMessageRecieveStateAccepted` if a message is recognized as the one belonging to the Threads library, `THRMessageRecieveStateNotAccepted` – a message is not recognized 
 
-* `(THRMessageRecieveState) didReceiveShortPush: (NSDictionary *) dict handler: (thr_nullable THRShortPushHandler) handler` - Получатель коротких пуш-сообщений - необходимо вызывать в при получении пушей от APNS. Возвращает `THRMessageRecieveState` - `THRMessageRecieveStateAccepted` - если сообщение распознано как принадлежащее библиотеке Threads, `THRMessageRecieveStateNotAccepted` - если сообщение не распознано.
+* `(instancetype) threads` - return singleton Threads
 
-* `(THRMessageRecieveState) didReceiveFullPush: (PushNotificationMessage *) message` - Получатель полных пуш-сообщений, необходимо вызывать при получении сообщений от `PushServerAPI` в методе `setOnPushMessagesReceived`. Возвращает `THRMessageRecieveState` - `THRMessageRecieveStateAccepted` - если сообщение распознано как принадлежащее библиотеке Threads, `THRMessageRecieveStateNotAccepted` - если сообщение не распознано. 
-
-* `(instancetype) threads` - Возвращает синглтон Threads
-
-#### Свойства и методы объекта Threads
-* `NSString *clientId` - Текущий идентификатор клиента
-* `NSString *clientName` - Текущее имя клиента
-* `NSString *data` - Текущие кастомные данные
-* `BOOL debugLogggingEnabled` - Включено ли дебаг логирование
-* `NSString *helloTitle` - Заголовок приветствия (показывается при пустом списке сообщений)
-* `NSString *helloDescription` - Текст приветствия (показывается при пустом списке сообщений)
-* `BOOL fragmented` - Показывается ли чат внутри вью (YES) или на полный экран (NO)
-* `NSInteger unreadedMessagesCount` - Возвращает количество непрочитанных сообщений
-* `void (^unreadedMessagesCountChanged)(NSInteger unreadedCount)` - Блок, который будет вызываться при измении количества непрочитанных `unreadedMessagesCount` (устанавливается [[Threads threads] setUnreadedMessagesCountChanged:^(NSInteger messagesCount) { ... }]`
-* `- (BOOL) threadsIsVisible` - Возвращает YES если чат виден на экране
+#### Properties and methods of the object Threads
+* `NSString *clientId` - current client identifier
+* `NSString *clientName` - current client’s name
+* `NSString *data` - current custom data
+* `BOOL debugLogggingEnabled` - whether debug logging is switched on
+* `NSString *helloTitle` - title of welcome message (displayed when the message list is empty)
+* `NSString *helloDescription` - text of welcome message (displayed when the message list is empty)
+* `BOOL fragmented` - whether chat is shown inside the view (YES) or full screen (NO)
+* `NSInteger unreadedMessagesCount` - return the number of unread messages
+* `void (^unreadedMessagesCountChanged)(NSInteger unreadedCount)` - block called when the number of unread message is changed  `unreadedMessagesCount` (set as [[Threads threads] setUnreadedMessagesCountChanged:^(NSInteger messagesCount) { ... }]`
+* `- (BOOL) threadsIsVisible` - return YES if a chat is displayed on the screen
