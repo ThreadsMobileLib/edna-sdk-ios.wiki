@@ -1,0 +1,1 @@
+[[/images/eng/image_0.jpg|image alt text]]
