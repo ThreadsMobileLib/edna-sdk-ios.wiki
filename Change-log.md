@@ -1,8 +1,8 @@
-## 2.48.3 `integration`
+## 2.48.3 integration
 * Method added `reloadHistory` - manual redownload of the history. As an example in the demo-app the method is called upon app opening when the notification is tapped
 * Example of integration is improved to avoid crashes - see [Integration - Configuration of push-notifications](https://github.com/ThreadsMobileLib/threads-sdk-ios-releases/wiki/Integration#configuration-of-push-notifications), methods`didReceiveRemoteNotification:fetchCompletionHandler:` and `userNotificationCenter:willPresentNotification`
 
-## 2.48.2 `integration`
+## 2.48.2`integration
 *  The version scheme is changed to 3 digits X.Y.Z, because of limits in AppStore
 
 ## 2.48.0.2 (published in the branch integration)
