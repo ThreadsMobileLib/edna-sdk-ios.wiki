@@ -13,6 +13,7 @@ Message types:
 * [[Visual layout]]  
 * [[Threads API (eng)]]
 * [[Change log]]
+* [[Integration (v0.3.X)]] 
 
 ### Contacts:  
 https://threads.im  
