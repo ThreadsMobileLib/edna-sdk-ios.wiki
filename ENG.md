@@ -7,6 +7,13 @@ Message types:
 * attached image or file;
 * text with a quote (text, image, file).  
   
-Contacts:  
+### Table of contents
+* [[Integration]]  
+* [[Behavior and appearance]]  
+* [[Visual layout]]  
+* [[Threads API (eng)]]
+* [[Change log]]
+
+### Contacts:  
 https://threads.im  
 customer@threads.im
