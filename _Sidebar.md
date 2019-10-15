@@ -20,7 +20,7 @@
 - [[Threads]]
 - [[ThreadsDelegate]]
 
-# Deprecated
+# Deprecated (2.48.9)
 
 ## [[РУС]]  
 ### [[Интеграция 2.48.9]]  
