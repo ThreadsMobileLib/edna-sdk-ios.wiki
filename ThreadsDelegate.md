@@ -34,23 +34,3 @@
 ```objective-c
 - (void)threads:(Threads *)threads unreadMessagesCount:(NSUInteger)unreadMessagesCount;
 ```
-
-## Смотри также 
-
-### Интеграция в проект
-
-1. [Интеграция](Integration.md)
-2. [Регистраиця клиента](Client.md)
-3. [Открытие чата](Presentation.md)
-
-### Дополнительный материал
-
-- [Настройка дизайна](Design.md)
-- [Настройка поведения](Behavivor.md)
-- [Программная отправка сообщений](MessageSubmitting.md)
-- [Интеграции нескольких чатов в одном приложении](Multichat.md)
-
-### Threads Reference
-
-- [Threads](Threads.md)
-- [ThreadsDelegate](ThreadsDelegate.md)
