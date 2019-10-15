@@ -4,7 +4,7 @@
 
 [Скачать демо-проект](https://github.com/ThreadsMobileLib/threads-sdk-ios-releases/archive/master.zip)
 
-Откройте `Example/Example.xcodeproj` Вам нужно будет зайти в `AppDelegate.m` или `AppDelegate.swift` и задать `HISTORY_URL`, `FILE_UPLOADING_URL` и `SIGNATURE_URL` для своего сервиса, а также указать свой Bundle Identifier указанный в системе MFMS.
+Откройте `Example/Example.xcodeproj`. Далее в `AppDelegate.m` или `AppDelegate.swift` и задайте `HISTORY_URL`, `FILE_UPLOADING_URL` и `SIGNATURE_URL` для своего сервиса, а также укажите свой Bundle Identifier в системе MFMS.
 
 **Все готово!**
 
