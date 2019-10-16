@@ -15,8 +15,8 @@
 ### Конфигурация
 
 - `MFMSPushLite *mfmsPush` - Доступ к экземпляру MFMSPushLite
-- `id <ThreadsDelegate> delegate` - Делегат Threads. Обычно AppDelagte. Смотри [документацию по интеграции](Integration.md).
-- `BOOL isProductionMFMSServer` - Переключение между продуктовым и тектовым MFMS сервером. По-умолчанию: `NO`.
+- `id <ThreadsDelegate> delegate` - Делегат Threads. Обычно AppDelegate.
+- `BOOL isProductionMFMSServer` - Переключение между продуктовым и тестовым MFMS сервером. По-умолчанию: `NO`.
 - `BOOL isClientIdEncrypted` - Флаг указывающий что `CLIENT_ID` передается в зашифрованном виде.
 - `BOOL isAnalyticsEnabled` - Параметер для включения/выключения Google Analytics.
 - `BOOL isDebugLoggingEnabled` - Параметр для включения логирования запросов и работы библиотеки.
