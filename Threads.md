@@ -103,7 +103,7 @@
 
 ### Программная отправка сообщений
 
-Подробнее смотри [документацию по программной отправке сообщений](MessageSubmitting.md).
+Подробнее смотри: [[Программная отправка сообщений]]
 
 * `- (void)sendMessageWithText:(NSString *)text completion:(nullable THROperationCompletion)completion` - Отправка текстового сообщения
 * `- (void)sendMessageWithImage:(UIImage *)image completion:(nullable THROperationCompletion)completion` - Отправка изображения
