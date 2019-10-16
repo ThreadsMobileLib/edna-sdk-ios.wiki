@@ -35,16 +35,16 @@
 - `NSString *clientName` - Имя текущего клиента.
 - `NSString *appMarker` - Маркер приложения (используется для подключения нескольких приложений к одному серверу или реализации нескольких чатов в одном приложении).
 - `NSString *clientSignature` - Подпись авторизации `CLIENT_ID`. Подпись должна быть сгенерирована на вашем сервере на основе `CLIENT_ID` с использованием закрытого ключа RSA, затем шифруется в Base64.
-- `NSString *data` - Json строка, в которой можно передать кастомные параметры пользователя. Параметры которые будут отображены в общей информации о клиенте: `name`, `phone`, `email`. Пример:  
+- `NSString *data` - Json строка, в которой можно передать кастомные параметры пользователя. Параметры которые будут отображены в общей информации о клиенте: `name`, `phone`, `email`. Пример:
 
-``` 
-{
-  "name": "Name Surname",
-  "phone": "+7-999-999-99-99",
-  "email": "e@mail.com",
-  "customField":"customValue"
-}
-```
+  ``` 
+  {
+    "name": "Name Surname",
+    "phone": "+7-999-999-99-99",
+    "email": "e@mail.com",
+    "customField":"customValue"
+  }
+  ```
 
 ### Состояние
 
@@ -55,35 +55,19 @@
 
 ### Интеграция
 
-Первоначальный метод конфигурации `Threads`.
+* `- (void)configureWithDelegate:(id<ThreadsDelegate> _Nullable)delegate productionMFMSServer:(BOOL)productionMFMSServer historyURL:(NSURL *)historyURL fileUploadingURL:(NSURL *)fileUploadingURL` - сартовая конфигурация `Threads`, необходимо вызывать в AppDelegate. Параметры:
+  * `delegate` - Делегат Threads. Обычно AppDelagte. 
+  * `productionMFMSServer` - Переключение между продуктовым и тектовым MFMS сервером.
+  * `historyURL` - URL загрузки истории.
+  * `fileUploadingURL` - URL загрузки файлов.
 
-```objective-c
-- (void)configureWithDelegate:(id<ThreadsDelegate> _Nullable)delegate productionMFMSServer:(BOOL)productionMFMSServer historyURL:(NSURL *)historyURL fileUploadingURL:(NSURL *)fileUploadingURL
-```
-
-Входные параметры:
-
-- `delegate` - Делегат Threads. Обычно AppDelagte. Смотри [документацию по интеграции](Integration.md).
-- `productionMFMSServer` - Переключение между продуктовым и тектовым MFMS сервером.
-- `historyURL` - URL загрузки истории.
-- `fileUploadingURL` - URL загрузки файлов.
-
--
-
-Регистрация приложения на APNS сервере.
-
-```objective-c
-- (void)registerApplicationForRemoteNotificationsStandartOptionsWithAuthorizationStatusDenied:(void (^)(void))authorizationStatusDenied completionHandler:(THRRemoteNotificationsRegistrationCompletion _Nonnull)completionHandler;
-```
-
-Входные параметры:
-
-- `authorizationStatusDenied` - Блок обработки отказа пользователя от приема PUSH уведомлений.
-- `completionHandler` - Блок замершения регистрации приложения на APNS сервере.
+* `- (void)registerApplicationForRemoteNotificationsStandartOptionsWithAuthorizationStatusDenied:(void (^)(void))authorizationStatusDenied completionHandler:(THRRemoteNotificationsRegistrationCompletion _Nonnull)completionHandler` - Регистрация приложения на APNS сервере. Параметры:
+  * `authorizationStatusDenied` - Блок обработки отказа пользователя от приема PUSH уведомлений.
+  * `completionHandler` - Блок замершения регистрации приложения на APNS сервере.
 
 ### Переадресация данных методов делегата в Threads
 
-Следующие методы должны быть вызваны только в соответсвующих методах AppDelegate.
+Методы регистрации и обработки нотификаций, должны быть вызваны только в соответсвующих методах AppDelegate.
 
 ```objective-c
 - (void)applicationDidRegisterUserNotificationSettings:(UIUserNotificationSettings *)notificationSettings;
@@ -96,53 +80,26 @@
 
 ### Работа с клиентом
 
-Установка клиента
+* `- (void)setClientWithId:(NSString *)id name:(NSString * _Nullable)name appMarker:(NSString * _Nullable)appMarker signature:(NSString *)signature;` - Установка клиента. 
+  * `id` - уникальный идентификатор клиента, обязательный параметр. 
+  * `name` - имя пользователя, опциональный параметр. 
+  * `appMarker` - идентификатор чата, опциональный параметр. Необходимо использовать только для [[Интеграции-нескольких-чатов-в-одном-приложении]] или при подключение нескольких приложений к одному серверу. В качестве APP_MARKER может быть любая уникальная строка. APP_MARKER должен быть одинаковым у соответствующих Android и iOS приложений.
+  * `signature` - авторизационная подпись clientId, на данный момент опциональный параметр, проверка включается на сервере Threads. Подпись должна генерироваться на вашем сервере авторизации на основе clientId с помощью приватного ключа RSA, затем зашифрована в Base64. По общей схеме работы с подписью см. документацию по бэкенду
 
-```objective-c
-- (void)setClientWithId:(NSString *)id name:(NSString * _Nullable)name appMarker:(NSString * _Nullable)appMarker signature:(NSString *)signature;
-```
+* `(void) logout` - Разлогинить текущего клиента - приложение перестанет получать сообщения для этого клиента. **Важно**: При смене clientId автоматического логаута не производится.
+* `(void) logout: (NSString*) clientId` - Разлогинить клиента с конкретным идентификатором
 
-Логаут клинета:
+### Создание экрана чата
 
-```objective-c
-- (void)logout;
-- (void)logoutWithClientId:(NSString *)clientId;
-```
-
-Подробнее смпотри документацию по [работе с клиентом](Client.md)
-
-### Инстантинирование экрана чата
-
-```objective-c
-- (UIViewController *)chatViewControllerWithAttributes:(THRAttributes *)attributes;
-- (UIViewController *)chatViewControllerWithAttributes:(THRAttributes *)attributes completionHandler:(THROperationCompletion _Nullable)completionHandler;
-```
+* `- (UIViewController *)chatViewControllerWithAttributes:(THRAttributes *)attributes` - создание `viewController` чата, с заданными атрибутами
+* `- (UIViewController *)chatViewControllerWithAttributes:(THRAttributes *)attributes completionHandler:(THROperationCompletion _Nullable)completionHandler` - создание `viewController` чата, с заданными атрибутами и обработчиком успешности инициализации чата
 
 ### Инструменты
 
-Получение версии библиотеки.
-
-```objective-c
-- (NSString *)version;
-```
-
-Удаление кэшированных данных
-
-```objective-c
-- (void)clearCachedFiles;
-```
-
-Проверка, принадлежит ли Push уведомление `Threads`.
-
-```objective-c
-- (BOOL)isThreadsOriginPushUserInfo:(NSDictionary *)userInfo
-```
-
-Извлечь `APP_MARKER` из Push уведомления
-
-```objective-c
-- (NSString *)getAppMarkerFromPushUserInfo:(NSDictionary *)userInfo;
-```
+* `(void) clearCachedFiles` - Очистить локальный кэш картинок
+* `(NSString *) version` - Возвращает версию библиотеки Threads
+* `- (BOOL)isThreadsOriginPushUserInfo:(NSDictionary *)userInfo` - Проверка, принадлежит ли Push уведомление `Threads`.
+* `- (NSString *)getAppMarkerFromPushUserInfo:(NSDictionary *)userInfo` - Извлечь `APP_MARKER` из Push уведомления
 
 ### Программная отправка сообщений
 
