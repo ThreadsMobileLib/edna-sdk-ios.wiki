@@ -1,13 +1,10 @@
-## Быстрое начало
+## Быстрый старт
 
-Чтобы быстро начать работу, используйте демо приложение, написанные как на Swift, так и на Objective-C.
+Для быстрого старта можно использовать [демо приложение](https://github.com/ThreadsMobileLib/threads-sdk-ios-releases/archive/master.zip) (Swift / Objective-C):
 
-[Скачать демо-проект](https://github.com/ThreadsMobileLib/threads-sdk-ios-releases/archive/master.zip)
+1. Откройте проект `Example/Example.xcodeproj`. 
+2. Поменяйте `Bundle Identifier` на ваш, заведенный в системе MFMS.
+3. В `AppDelegate` задайте `HISTORY_URL`, `FILE_UPLOADING_URL` вашего сервера Threads
 
-Откройте `Example/Example.xcodeproj`. Далее в `AppDelegate.m` или `AppDelegate.swift` и задайте `HISTORY_URL`, `FILE_UPLOADING_URL` и `SIGNATURE_URL` для своего сервиса, а также укажите свой Bundle Identifier в системе MFMS.
+**Готово!** Можно запускать проект на устройстве
 
-**Все готово!**
-
-Запустите проект на своем устройстве:
-
-`Product > Run`
