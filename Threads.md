@@ -65,7 +65,7 @@
   * `authorizationStatusDenied` - Блок обработки отказа пользователя от приема PUSH уведомлений.
   * `completionHandler` - Блок замершения регистрации приложения на APNS сервере.
 
-### Переадресация данных методов делегата в Threads
+#### Методы регистрации и обработки нотификаций
 
 Методы регистрации и обработки нотификаций, должны быть вызваны только в соответсвующих методах AppDelegate.
 
@@ -78,7 +78,7 @@
 - (void)applicationDidReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(THRMessageRecieveState state))completionHandler;
 ```
 
-### Работа с клиентом
+#### Работа с клиентом
 
 * `- (void)setClientWithId:(NSString *)id name:(NSString * _Nullable)name appMarker:(NSString * _Nullable)appMarker signature:(NSString *)signature;` - Установка клиента. 
   * `id` - уникальный идентификатор клиента, обязательный параметр. 
@@ -89,30 +89,21 @@
 * `(void) logout` - Разлогинить текущего клиента - приложение перестанет получать сообщения для этого клиента. **Важно**: При смене clientId автоматического логаута не производится.
 * `(void) logout: (NSString*) clientId` - Разлогинить клиента с конкретным идентификатором
 
-### Создание экрана чата
+#### Создание экрана чата
 
 * `- (UIViewController *)chatViewControllerWithAttributes:(THRAttributes *)attributes` - создание `viewController` чата, с заданными атрибутами
 * `- (UIViewController *)chatViewControllerWithAttributes:(THRAttributes *)attributes completionHandler:(THROperationCompletion _Nullable)completionHandler` - создание `viewController` чата, с заданными атрибутами и обработчиком успешности инициализации чата
 
 ### Инструменты
 
-* `(void) clearCachedFiles` - Очистить локальный кэш картинок
 * `(NSString *) version` - Возвращает версию библиотеки Threads
-* `- (BOOL)isThreadsOriginPushUserInfo:(NSDictionary *)userInfo` - Проверка, принадлежит ли Push уведомление `Threads`.
-* `- (NSString *)getAppMarkerFromPushUserInfo:(NSDictionary *)userInfo` - Извлечь `APP_MARKER` из Push уведомления
+* `- (void) clearCachedFiles` - Очистить локальный кэш картинок
+* `- (BOOL) isThreadsOriginPushUserInfo:(NSDictionary *)userInfo` - Проверка, принадлежит ли Push уведомление `Threads`.
+* `- (NSString *) getAppMarkerFromPushUserInfo:(NSDictionary *)userInfo` - Извлечь `APP_MARKER` из Push уведомления
 
 ### Программная отправка сообщений
 
 Подробнее смотри [документацию по программной отправке сообщений](MessageSubmitting.md).
 
-Отправка текстового сообщения
-
-```objective-c
-- (void)sendMessageWithText:(NSString *)text completion:(nullable THROperationCompletion)completion;
-```
-
-Отправка изображения
-
-```objective-c
-- (void)sendMessageWithImage:(UIImage *)image completion:(nullable THROperationCompletion)completion;
-```
+* `- (void)sendMessageWithText:(NSString *)text completion:(nullable THROperationCompletion)completion` - Отправка текстового сообщения
+* `- (void)sendMessageWithImage:(UIImage *)image completion:(nullable THROperationCompletion)completion` - Отправка изображения
