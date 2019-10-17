@@ -16,19 +16,20 @@
 
 - [[Threads]]
 - [[ThreadsDelegate]]
+- [[Графическая схема настроек внешнего вида]]
 
-# Deprecated (pre 2.49.0)
+## Deprecated (pre 2.49.0)
 
-## [[РУС]]  
-### [[Интеграция до 2.49.0]]  
-### [[Настройки поведения и внешнего вида]]  
-### [[Графическая схема настроек внешнего вида]]
-### [[Threads API (рус)]]
-[[История изменений]]
+* [[РУС]]  
+  * [[Интеграция до 2.49.0]]  
+  * [[Настройки поведения и внешнего вида]]  
+  * [[Графическая схема настроек внешнего вида]]
+  * [[Threads API (рус)]]
+  * [[История изменений]]
 
-## [[ENG]]  
-### [[Integration pre 2.49.0]]  
-### [[Behavior and appearance]]  
-### [[Visual layout]]  
-### [[Threads API (eng)]]
-[[Change log]]
+* [[ENG]]  
+  * [[Integration pre 2.49.0]]  
+  * [[Behavior and appearance]]  
+  * [[Visual layout]]  
+  * [[Threads API (eng)]]
+  * [[Change log]]
