@@ -8,12 +8,11 @@ Message types:
 * text with a quote (text, image, file).  
   
 ### Table of contents
-* [[Integration]]  
+* [[Integration pre 2.49.0]]  
 * [[Behavior and appearance]]  
 * [[Visual layout]]  
 * [[Threads API (eng)]]
 * [[Change log]]
-* [[Integration (v0.3.X)]] 
 
 ### Contacts:  
 https://threads.im  
