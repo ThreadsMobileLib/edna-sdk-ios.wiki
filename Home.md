@@ -4,7 +4,7 @@
 
 1. Откройте проект `Example/Example.xcodeproj`. 
 2. Поменяйте `Bundle Identifier` на ваш, заведенный в системе MFMS.
-3. В `AppDelegate` задайте `HISTORY_URL`, `FILE_UPLOADING_URL` вашего сервера Threads
+3. В `AppDelegate` задайте `WEBSOCKET_URL`, `PROVIDER_UID`, `HISTORY_URL`, `FILE_UPLOADING_URL` вашего сервера Threads
 
 **Готово!** Можно запускать приложение на устройстве
 
