@@ -32,21 +32,16 @@
 - `NSString *clientName` - Имя текущего клиента.
 - `NSString *appMarker` - Маркер приложения (используется для подключения нескольких приложений к одному серверу или реализации нескольких чатов в одном приложении).
 - `NSString *clientSignature` - Подпись авторизации `CLIENT_ID`. Подпись должна быть сгенерирована на вашем сервере на основе `CLIENT_ID` с использованием закрытого ключа RSA, затем зашифрована в Base64.
-- `NSString *data` - Json строка, c кастомными параметрами пользователя. Параметры которые будут отображены в общей информации о клиенте: `name`, `phone`, `email`. Устанавливается одноувроневым словарем `data` в методе `Threads setClientWithId: ... data:(NSDictionary * _Nullable)data`. Пример:
 
+
+- `NSString *data` - Json строка, c кастомными параметрами пользователя. Параметры которые будут отображены в общей информации о клиенте: `name`, `phone`, `email`. Пример:
   ``` 
-
-    [[Threads threads] setClientWithId:clientId
-                                  name:clientName
-                                  data:@{
-                                      @"name":@"Name Surname",
-                                      @"phone":@"+7-999-999-99-99",
-                                      @"email":@"e@mail.com",
-                                      @"customField":@"customValue"
-                                  }
-                             appMarker:clientAppMarker
-                             signature:clientSignature];
-
+  {
+    "name": "Name Surname",
+    "phone": "+7-999-999-99-99",
+    "email": "e@mail.com",
+    "customField":"customValue"
+  }
   ```
   
 
