@@ -59,11 +59,20 @@
 
 ### Интеграция
 
-* `- (void)configureWithDelegate:(id<ThreadsDelegate> _Nullable)delegate productionMFMSServer:(BOOL)productionMFMSServer historyURL:(NSURL *)historyURL fileUploadingURL:(NSURL *)fileUploadingURL` - сартовая конфигурация `Threads`, необходимо вызывать в AppDelegate. Параметры:
+* `- (void)configurePushTransportProtocolWithDelegate:(id<ThreadsDelegate> _Nullable)delegate productionMFMSServer:(BOOL)productionMFMSServer historyURL:(NSURL *)historyURL fileUploadingURL:(NSURL *)fileUploadingURL` - стартовая конфигурация `Threads` c пуш-транспортным протоколом, необходимо вызывать в AppDelegate. Параметры:
+  * `delegate` - Делегат Threads. Обычно AppDelagte
+  * `productionMFMSServer` - Переключение между продуктовым и тектовым MFMS сервером
+  * `historyURL` - URL загрузки истории
+  * `fileUploadingURL` - URL загрузки файлов
+
+* `- (void)configureThreadsGateTransportProtocolWithDelegate:(id<ThreadsDelegate> _Nullable)delegate webSocketURL:(NSURL *)webSocketURL providerUid:(NSString *)providerUid historyURL:(NSURL *)historyURL fileUploadingURL:(NSURL *)fileUploadingURL` - стартовая конфигурация `Threads` с веб-сокет транспортным протоколом, необходимо вызывать в AppDelegate. Параметры:
   * `delegate` - Делегат Threads. Обычно AppDelagte. 
-  * `productionMFMSServer` - Переключение между продуктовым и тектовым MFMS сервером.
-  * `historyURL` - URL загрузки истории.
-  * `fileUploadingURL` - URL загрузки файлов.
+  * `webSocketURL` - URL подключения к сокету
+  * `providerUid` - идентификатор приложения
+  * `historyURL` - URL загрузки истории
+  * `fileUploadingURL` - URL загрузки файлов
+
+* `- (void)configureWithDelegate:(id<ThreadsDelegate> _Nullable)delegate productionMFMSServer:(BOOL)productionMFMSServer historyURL:(NSURL *)historyURL fileUploadingURL:(NSURL *)fileUploadingURL` - 
 
 * `- (void)registerApplicationForRemoteNotificationsStandartOptionsWithAuthorizationStatusDenied:(void (^)(void))authorizationStatusDenied completionHandler:(THRRemoteNotificationsRegistrationCompletion _Nonnull)completionHandler` - Регистрация приложения на APNS сервере. Параметры:
   * `authorizationStatusDenied` - Блок обработки отказа пользователя от приема PUSH уведомлений.
@@ -108,6 +117,6 @@
 ### Программная отправка сообщений
 
 Подробнее смотри: [[Программная отправка сообщений]]
-
+typedef void(^THROperationCompletion)(NSError * _Nullable error);
 * `- (void)sendMessageWithText:(NSString *)text completion:(nullable THROperationCompletion)completion` - Отправка текстового сообщения
 * `- (void)sendMessageWithImage:(UIImage *)image completion:(nullable THROperationCompletion)completion` - Отправка изображения
