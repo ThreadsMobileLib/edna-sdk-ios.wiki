@@ -20,6 +20,7 @@
 - `BOOL isClientIdEncrypted` - Флаг указывающий что `CLIENT_ID` передается в зашифрованном виде.
 - `BOOL isAnalyticsEnabled` - Параметер для включения/выключения Google Analytics.
 - `BOOL isDebugLoggingEnabled` - Параметр для включения логирования запросов и работы библиотеки.
+- `BOOL isSocketAdditionalDebugLoggingEnabled` - Дополнительное логирование сокет соединения. Применимо только для ThreadsGateTransportProtocol
 - `BOOL isShowsNetworkActivity` - Параметр для показа сетевой активности в статус-баре.
 - `NSInteger fileSizeLimit` - Ограничение на размер загружаемого файла в байтах.
 - `THRAttributes *attributes` - Настройки поведения и отображения чата. [Документация](https://github.com/ThreadsMobileLib/threads-sdk-ios-releases/wiki/Настройки-поведения-и-внешнего-вида).
