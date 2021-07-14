@@ -338,5 +338,5 @@ UIViewController *vc = [[Threads threads] chatViewControllerWithAttributes:attri
 Native examples of chat presentation: [[Chat opening]]
 
 ## What’s next?
-Then we recommend to familiarize with  [[Design and behavior settings]] и [[Additional features]], where you can learn how to activate logging, receive a number of unread messages, set a design using `THRAttributes` etc.  
+Then we recommend to familiarize with  [[Appearance and behavior setting]] и [[Additional features]], where you can learn how to activate logging, receive a number of unread messages, set a design using `THRAttributes` etc.  
 
