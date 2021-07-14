@@ -20,6 +20,8 @@
 
 ## [[ENG-version]]
 
+[[Quick start]]
+
 ## 2.48.9 (old)
 
 * [[РУС]]  
