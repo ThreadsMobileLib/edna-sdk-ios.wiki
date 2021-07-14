@@ -29,6 +29,11 @@
 - [[Additional features]]
 - [[Multichat]]
 
+### Threads Reference
+
+- [[Threads. Properties and methods]]
+- [[Threads Delegate]]
+
 ## 2.48.9 (old)
 
 * [[РУС]]  
