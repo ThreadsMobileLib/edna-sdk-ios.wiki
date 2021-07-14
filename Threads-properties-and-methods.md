@@ -108,7 +108,7 @@ Notifications registration and processing methods shall be called only in the co
 
 ### Software sending of messages
 
-See details in: [[Программная отправка сообщений]]
+See details in: 
 typedef void(^THROperationCompletion)(NSError * _Nullable error);
 * `- (void)sendMessageWithText:(NSString *)text completion:(nullable THROperationCompletion)completion` - Text message sending
 * `- (void)sendMessageWithImage:(UIImage *)image completion:(nullable THROperationCompletion)completion` - Image sending
