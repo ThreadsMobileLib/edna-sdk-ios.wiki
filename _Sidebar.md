@@ -20,7 +20,7 @@
 
 ## [[ENG-version]]
 
-[[Quick start]]
+### [[Quick start]]
 
 ### Guide
 - [[Integration]]
