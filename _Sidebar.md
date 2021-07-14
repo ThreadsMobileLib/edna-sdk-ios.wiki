@@ -18,7 +18,7 @@
 - [[ThreadsDelegate]]
 - [[Графическая схема настроек внешнего вида]]
 
-## [[ENG-version]]
+## [[3.0.0 and higher (ENG)]]
 
 ### [[Quick start]]
 
