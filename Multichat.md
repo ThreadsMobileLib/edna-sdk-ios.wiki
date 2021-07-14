@@ -1,5 +1,4 @@
-- [Connection of several applications to a single server](#user-content-Connection-of-several-applications-to-a-single server)
-
+- [Connection of several applications to a single server](#user-content-Connection-of-several-applications-to-a-single-server)
 - [Integration-of-several-chats-under-one-application](#user-content-Integration-of-several-chats-under-one-application)
   - [Start](#user-content-Start)
   - [Required chat opening via Push](#user-content-Required-chat-opening-via-Push)
