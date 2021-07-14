@@ -26,6 +26,7 @@
 - [[Integration]]
   - [[Chat opening]]
 - [[Appearance and behavior setting]]
+- [[Additional features]]
 
 ## 2.48.9 (old)
 
