@@ -25,7 +25,7 @@
 ### Guide
 - [[Integration]]
   - [[Chat opening]]
-- [[Appearance and behavior setting]]
+- [[Design and behavior setting]]
 
 ## 2.48.9 (old)
 
