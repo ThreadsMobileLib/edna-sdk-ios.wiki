@@ -1,4 +1,4 @@
-Chat design and behavior are set by `THRAttributes` fields.
+Chat appearance and behavior are set by `THRAttributes` fields.
 
 - [History](#user-content-History)
 - [Navigation behavior](#user-content-Navigation-behavior)
