@@ -31,7 +31,7 @@
 
 ### Threads Reference
 
-- [[Threads. Properties and methods]]
+- [[Threads properties and methods]]
 - [[Threads Delegate]]
 
 ## 2.48.9 (old)
