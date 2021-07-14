@@ -8,4 +8,4 @@ You can use [demo application](https://github.com/ThreadsMobileLib/threads-sdk-i
 
 **Done!** Now you can launch the application on the device.
 
-See details in [[Integration Guide|Интеграция]]
+See details in [[Integration Guide|Integration]]
