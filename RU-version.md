@@ -1,6 +1,5 @@
 ### edna Chat Center iOS SDK
 
-### Контакты
+Контакты:
 https://edna.ru/chat-center/
-
 support@edna.ru
