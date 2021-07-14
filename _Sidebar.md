@@ -24,6 +24,7 @@
 
 ### Guide
 - [[Integration]]
+  - [[Chat opening]]
 
 ## 2.48.9 (old)
 
