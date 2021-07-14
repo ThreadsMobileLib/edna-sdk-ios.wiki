@@ -22,6 +22,9 @@
 
 [[Quick start]]
 
+### Guide
+- [[Integration]]
+
 ## 2.48.9 (old)
 
 * [[РУС]]  
