@@ -27,6 +27,7 @@
   - [[Chat opening]]
 - [[Appearance and behavior setting]]
 - [[Additional features]]
+- [[Multichat]]
 
 ## 2.48.9 (old)
 
