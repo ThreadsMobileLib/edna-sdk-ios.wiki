@@ -10,6 +10,9 @@
   - [Software sending of messages](#user-content-Software-sending-of-messages)
     - [Text message](#user-content-Text-message)
     - [Image](#user-content-Image)
+  - [Using certificates](#user-content-Using-certificates)
+    - [Pinning](#user-content-Pinning)
+    - [Allow untrusted certificate](#user-content-Allow-untrusted-certificate)
 
 ## Debug 
 * #### Logging
@@ -165,3 +168,10 @@
 
   Usage example: `PictureMessageSwiftViewController.swift`, `PictureMessageObjcViewController.m`
 
+### Using certificates
+* #### Pinning
+  * `[Threads threads].attributes.trustedCertificatesList = ""` - Defauls is empty string. Allow to use list of certificates with coma separator on Pinning certificates. Certificates should be included to bandle of app and have encoding DER. If string is empty, then settings `Allow untrusted certificate (allowUntrustedSSLCertificate)` will be ignored.  
+  **Example:** `[Threads threads].attributes.trustedCertificatesList = "arm.mobile.chc.dte.cer, arm.mobile2.chc.dte.cer"`
+
+* #### Allow untrusted certificate
+  * `[Threads threads].attributes.allowUntrustedSSLCertificate = [YES | NO]` - Default is off. It allows to use untrusted server certificate. If settings `Pinning` is activated, then this settings is ignored.
